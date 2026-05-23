@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en" id="R">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LAB 101 — Full Build Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0
+}
+
+:root{
+  --bg:#09090B;
+  --sf:#111115;
+  --sf2:#17171C;
+  --sf3:#1E1E25;
+  --bd:#26262E;
+  --bd2:#33333D;
+  --ac:#00D97E;
+  --acd:rgba(0,217,126,.1);
+  --acb:rgba(0,217,126,.28);
+  --bl:#4A9EFF;
+  --bld:rgba(74,158,255,.1);
+  --pu:#9B82FF;
+  --pud:rgba(155,130,255,.1);
+  --am:#FFB545;
+  --amd:rgba(255,181,69,.1);
+  --re:#FF5B5B;
+  --red:rgba(255,91,91,.1);
+  --te:#2EC4B6;
+  --ted:rgba(46,196,182,.1);
+  --co:#FF7C5C;
+  --cod:rgba(255,124,92,.1);
+  --tx:#EEEEF2;
+  --tx2:#8888A0;
+  --tx3:#55555F;
+  --sw:250px}
+
+html.L{--bg:#F4F4EF;
+  --sf:#FFF;
+  --sf2:#EFEFEA;
+  --sf3:#E6E6E0;
+  --bd:#E0E0D8;
+  --bd2:#C8C8C0;
+  --ac:#009A5C;
+  --acd:rgba(0,154,92,.08);
+  --acb:rgba(0,154,92,.25);
+  --bl:#1A6FCC;
+  --bld:rgba(26,111,204,.08);
+  --pu:#6B52D0;
+  --pud:rgba(107,82,208,.08);
+  --am:#A86000;
+  --amd:rgba(168,96,0,.08);
+  --re:#CC2222;
+  --red:rgba(204,34,34,.08);
+  --te:#0A8A7A;
+  --ted:rgba(10,138,122,.08);
+  --co:#C04A22;
+  --cod:rgba(192,74,34,.08);
+  --tx:#111118;
+  --tx2:#4A4A5A;
+  --tx3:#9090A0}
+
+html,body{
+  background:var(--bg);
+  color:var(--tx);
+  font-family:"Poppins", sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  height:100%;
+  overflow:hidden
+}
+
+::selection{
+  background:var(--acd);
+  color:var(--ac)
+}
+
+::-webkit-scrollbar{
+  width:4px;
+  height:4px
+}
+::-webkit-scrollbar-track{
+  background:transparent
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--bd2);
+  border-radius:99px
+}
+
+.shell{
+  display:flex;
+  height:100vh;
+  overflow:hidden
+}
+
+.sb{
+  width:var(--sw);
+  flex-shrink:0;
+  background:var(--sf);
+  border-right:1px solid var(--bd);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden
+}
+
+.sb-top{
+  padding:18px 16px 14px;
+  border-bottom:1px solid var(--bd)
+}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--acd);
+  border:1px solid var(--acb);
+  border-radius:99px;
+  padding:3px 10px;
+  font-size:10px;
+  font-family:"Poppins", sans-serif;
+  color:var(--ac);
+  margin-bottom:8px}
+
+.dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--ac);
+  animation:pu 2s infinite
+}
+
+@keyframes pu{
+  0%,100%{opacity:1}50%{opacity:.3}
+}
+
+.sb-name{
+  font-family:"Montserrat", sans-serif;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1
+}
+
+.sb-meta{
+  font-size:11px;
+  color:var(--tx3);
+  font-family:"Poppins", sans-serif;
+  margin-top:3px
+}
+
+.sb-nav{
+  flex:1;
+  overflow-y:auto;
+  padding:6px 0
+}
+
+.sb-sec{
+  font-size:10px;
+  font-family:"Poppins", sans-serif;
+  color:var(--tx3);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:10px 16px 5px
+}
+
+.ni{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:7px 16px;
+  cursor:pointer;
+  font-size:12.5px;
+  color:var(--tx2);
+  border-left:2px solid transparent;
+  transition:all .15s;
+  user-select:none
+}
+
+.ni:hover{
+  background:var(--sf2);
+  color:var(--tx)
+}
+
+.ni.on{
+  background:var(--sf2);
+  color:var(--tx);
+  border-left-color:var(--ac);
+  font-weight:500
+}
+
+.ni-n{
+  margin-left:auto;
+  font-size:10px;
+  font-family:"Poppins", sans-serif;
+  color:var(--tx3);
+  flex-shrink:0
+}
+
+.nd{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex-shrink:0
+}
+
+.sb-ft{
+  padding:12px 16px;
+  border-top:1px solid var(--bd)
+}
+
+.sb-ft-t{
+  font-size:11px;
+  color:var(--tx3);
+  font-family:"Poppins", sans-serif
+}
+
+.cl{
+  font-size:10px;
+  color:var(--tx3);
+  font-family:"Poppins", sans-serif;
+  margin-top:8px;
+  margin-bottom:3px
+}
+
+.ca{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;color:var(--ac);
+  text-decoration:none;
+  font-family:"Poppins", sans-serif;
+  font-size:11px;
+  font-weight:500;
+  opacity:.85;
+  transition:opacity .15s
+}
+
+.ca:hover{
+  opacity:1;
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+
+.mn{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  min-width:0
+}
+
+.tb{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 26px;
+  height:52px;
+  border-bottom:1px solid var(--bd);
+  background:var(--sf);
+  flex-shrink:0
+}
+
+.tb-t{
+  font-family:"Montserrat", sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:var(--tx);
+  flex:1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+
+.tb-b{
+  font-size:11px;
+  color:var(--tx3);
+  font-family:"Poppins", sans-serif;
+  white-space:nowrap;
+  flex-shrink:0
+}
+.tb-b span{
+  color:var(--ac)
+}
+
+.tgl{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  border:1px solid var(--bd2);
+  border-radius:99px;
+  background:transparent;
+  color:var(--tx2);
+  font-size:11px;
+  font-family:"Poppins", sans-serif;
+  cursor:pointer;
+  transition:all .15s;
+  flex-shrink:0
+}
+
+.tgl:hover{
+  background:var(--sf2);
+  color:var(--tx)
+  }
+  
+  .tgl svg{width:12px;
+  height:12px
+  }
+
+.ct{
+  flex:1;
+  overflow-y:auto;
+  padding:28px 32px 60px
+}
+
+.an{
+  animation:fu .25s ease both
+}
+
+@keyframes fu{
+  from{
+    opacity:0;
+    transform:translateY(7px)
+  }
+  to
+  {opacity:1;
+    transform:translateY(0)
+  }
+}
+
+.ey{
+  font-size:10px;
+  font-family:"Poppins", sans-serif;
+  color:var(--ac);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:5px;
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+
+.ey::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--acb);
+  max-width:60px
+}
+
+.h1{
+  font-family:"Montserrat", sans-serif;
+  font-size:26px;
+  font-weight:800;
+  color:var(--tx);
+  line-height:1.15;
+  margin-bottom:8px;
+  letter-spacing:-.02em
+}
+
+.lead{
+  font-size:14px;
+  color:var(--tx2);
+  line-height:1.7;
+  max-width:640px;
+  margin-bottom:24px
+}
+
+.h2{
+  font-family:"Montserrat", sans-serif;
+  font-size:15px;
+  font-weight:700;
+  color:var(--tx);
+  margin:22px 0 10px;
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+
+.h2::before{
+  content:"";width:3px;
+  height:15px;
+  background:var(--ac);
+  border-radius:2px;
+  display:inline-block;
+  flex-shrink:0
+}
+
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 9px;
+  border-radius:99px;
+  font-size:11px;
+  font-weight:500;
+  font-family:"Poppins", sans-serif;
+  margin-right:5px;
+  margin-bottom:4px
+}
+
+.tg{
+  background:var(--acd);
+  color:var(--ac);
+  border:1px solid var(--acb)
+}
+
+.tb2{
+  background:var(--bld);
+  color:var(--bl);
+  border:1px solid rgba(74,158,255,.25)
+ }
+  
+.tp{
+  background:var(--pud);
+  color:var(--pu);
+  border:1px solid rgba(155,130,255,.25)
+ }
+  
+.ta{
+  background:var(--amd);
+  color:var(--am);
+  border:1px solid rgba(255,181,69,.25)
+ }
+    
+.tr
+ {
+  background:var(--red);
+  color:var(--re);
+  border:1px solid rgba(255,91,91,.25)
+ }
+   
+.tt{
+  background:var(--ted);
+  color:var(--te);
+  border:1px solid rgba(46,196,182,.25)
+ }
+.tc{
+  background:var(--cod);
+  color:var(--co);
+  border:1px solid rgba(255,124,92,.25)
+ }
+   
+.tgr{
+  background:var(--sf3);
+  color:var(--tx2);
+  border:1px solid var(--bd2)
+ }
+   
+.dl{
+  background:var(--acd);
+  color:var(--ac);
+  border:1px solid var(--acb)
+  }
+   
+.dm{
+  background:var(--amd);
+  color:var(--am);
+  border:1px solid rgba(255,181,69,.25)
+ }
+    
+.dh{
+  background:var(--red);
+  color:var(--re);
+  border:1px solid rgba(255,91,91,.25)
+ }
+
+.card{
+  background:var(--sf2);
+  border:1px solid var(--bd);
+  border-radius:10px;
+  padding:16px 18px;
+  margin-bottom:14px
+}
+
+.ct2{
+  font-family:"Montserrat", sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:var(--tx);
+  margin-bottom:10px
+}
+
+.g2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:20px
+}
+
+.bl{
+  list-style:none;
+  margin-bottom:14px
+}
+  
+.bl li{
+  display:flex;
+  gap:9px;
+  margin-bottom:8px;
+  font-size:13.5px;
+  line-height:1.6;
+  color:var(--tx2);
+  align-items:flex-start
+}
+
+.bl li::before{
+  content:"\25B8";
+  flex-shrink:0;
+  margin-top:2px;
+  font-size:11px;
+  color:var(--ac)
+}
+.bl.r li::before{
+  color:var(--re)
+}
+  
+  .bl.a li::before{
+    color:var(--am)
+  }
+
+.dv{
+  height:1px;
+  background:var(--bd);
+  margin:20px 0
+}
+
+.steps{
+  margin-bottom:20px
+}
+
+.step{
+  display:flex;
+  gap:14px;
+  padding:11px 0;
+  border-bottom:1px solid var(--bd)
+}
+
+.step:last-child{
+  border-bottom:none
+}
+
+.sn{
+  font-family:"Poppins", sans-serif;
+  font-size:16px;
+  font-weight:500;
+  color:var(--bd2);
+  flex-shrink:0;
+  width:28px;
+  padding-top:2px
+}
+
+.sb2 h4{
+  font-family:"Montserrat", sans-serif;
+  font-size:14px;
+  font-weight:600;
+  color:var(--tx);
+  margin-bottom:3px
+}
+
+.sb2 p{
+  font-size:13px;
+  color:var(--tx2);
+  line-height:1.6
+}
+
+.pb{
+  background:var(--sf3);
+  border:1px solid var(--bd);
+  border-radius:10px;
+  margin-bottom:14px;
+  overflow:hidden
+}
+
+.ph2{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 16px;
+  border-bottom:1px solid var(--bd)
+}
+
+.ph-t{
+  font-family:"Montserrat", sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:var(--tx)
+}
+
+.ph-d{
+  font-size:12px;
+  color:var(--tx2);
+  margin-top:2px
+}
+
+.cp{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 11px;
+  border:1px solid var(--bd2);
+  border-radius:6px;
+  background:transparent;
+  color:var(--tx2);
+  font-size:11px;
+  font-family:"Poppins", sans-serif;
+  cursor:pointer;
+  transition:all .15s;
+  flex-shrink:0;
+  white-space:nowrap
+}
+
+.cp:hover{
+  background:var(--sf2);
+  color:var(--tx);
+  border-color:var(--acb)
+}
+
+.cp.ok{
+  border-color:var(--acb);
+  color:var(--ac)
+}
+
+.pc{
+  padding:14px 16px;
+  overflow-x:auto;
+  font-family:"Poppins", sans-serif;
+  font-size:11.5px;
+  line-height:1.75;
+  color:#9EABB8;
+  white-space:pre;
+  tab-size:2;
+  max-height:400px;
+  overflow-y:auto
+}
+
+html.L .pc{
+  color:#334155
+}
+
+.tip{
+  display:flex;
+  gap:10px;
+  padding:11px 14px;
+  border-radius:8px;
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:8px
+}
+
+.tip.t{
+  background:var(--acd);
+  border:1px solid var(--acb);
+  color:var(--tx2)
+}
+
+.tip.w{
+  background:var(--amd);
+  border:1px solid rgba(255,181,69,.25);
+  color:var(--tx2)
+}
+
+.dg{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:7px;margin-bottom:18px
+}
+
+.di{
+  display:flex;
+  gap:9px;
+  background:var(--sf2);
+  border:1px solid var(--bd);
+  border-radius:8px;
+  padding:9px 13px;
+  font-size:13px;
+  color:var(--tx2);
+  align-items:flex-start
+}
+
+.di::before{
+  content:"\2713";
+  color:var(--ac);
+  flex-shrink:0;
+  font-size:13px;
+  margin-top:1px
+}
+
+.phdr{
+  background:var(--sf2);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:18px 20px;
+  margin-bottom:22px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:16px;
+  align-items:start
+}
+
+.phdr-r{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:flex-end;
+  flex-shrink:0
+}
+
+.nb-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:36px;
+  padding-top:18px;
+  border-top:1px solid var(--bd)
+}
+
+.nb{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border:1px solid var(--bd2);
+  border-radius:8px;
+  background:transparent;
+  color:var(--tx2);
+  font-size:13px;
+  cursor:pointer;
+  font-family:"Poppins", sans-serif;
+  transition:all .15s
+}
+
+.nb:hover{
+  background:var(--sf2);
+  color:var(--tx)
+}
+
+.nb.nx{
+  border-color:var(--acb);
+  background:var(--acd);
+  color:var(--ac)
+}
+
+.nb svg{
+  width:13px;
+  height:13px
+}
+
+.hero{
+  text-align:center;
+  padding:36px 20px 24px
+}
+
+.hero h1{
+  font-family:"Montserrat", sans-serif;
+  font-size:40px;
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.1;
+  margin-bottom:12px
+}
+
+.hero h1 em{
+  color:var(--ac);
+  font-style:normal
+}
+
+.hero p{
+  font-size:15px;
+  color:var(--tx2);
+  max-width:520px;
+  margin:0 auto 28px;
+  line-height:1.7
+}
+
+.sr{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:32px
+}
+
+.sv{
+  font-family:"Montserrat", sans-serif;
+  font-size:30px;
+  font-weight:800;
+  line-height:1
+}
+.sl{
+  font-size:11px;
+  color:var(--tx3);
+  margin-top:3px
+}
+
+.xsep{
+  width:1px;
+  background:var(--bd);
+  align-self:stretch}
+
+.poc-g{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:10px;margin-bottom:28px
+}
+
+.poc{
+  background:var(--sf2);
+  border:1px solid var(--bd);
+  border-radius:10px;
+  padding:13px 15px;
+  cursor:pointer;
+  transition:all .15s
+}
+
+.poc:hover{
+  border-color:var(--acb);
+  background:var(--sf3)
+}
+
+.poc-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:7px
+}
+
+.poc-n{
+  font-size:10px;
+  font-family:"Poppins", sans-serif;
+  color:var(--tx3)
+}
+
+.poc-tt{
+  font-family:"Montserrat", sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:var(--tx);
+  margin-bottom:4px
+}
+
+.poc-s{
+  font-size:12px;
+  color:var(--tx2);
+  line-height:1.5
+}
+
+.stat{text-align:center}
+@media(max-width:780px){.sb{display:none}.ct{padding:18px}.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script type="application/json" id="D">[{"id": "p00", "n": "00", "color": "green", "title": "Foundation & Project Setup", "sub": "Scaffold the entire Next.js 15 project, install all dependencies, configure tooling, and build the folder structure.", "dur": "1-2 days", "diff": "low", "pre": ["Node.js v20+ installed", "npm v10+ installed", "Git installed and configured", "Claude Code CLI: npm install -g @anthropic-ai/claude-code", "Supabase account at supabase.com", "Vercel account at vercel.com", "Anthropic API key from console.anthropic.com", "Stripe account at stripe.com"], "tech": ["Next.js 15", "React 19", "TypeScript 5", "Tailwind CSS v4", "shadcn/ui", "ESLint", "Prettier"], "del": ["Next.js 15 project scaffolded named lab101", "All production and dev dependencies installed", "Complete src/ folder structure for all features", ".env.local.example with every variable documented", "Tailwind + shadcn/ui configured and working", "Base layouts: marketing, dashboard with sidebar, auth centered", "Git initialized with initial commit"], "steps": [{"n": "01", "t": "Open Claude Code", "d": "Navigate to your projects folder and run: claude — this opens the Claude Code interface where you paste the prompts."}, {"n": "02", "t": "Scaffold the project", "d": "Paste Prompt 1. Claude Code initializes Next.js 15, installs all packages, and builds the complete folder structure."}, {"n": "03", "t": "Configure the design system", "d": "Paste Prompt 2 to set up Tailwind v4 with LAB 101 brand tokens and install all shadcn/ui components."}, {"n": "04", "t": "Build layout shells", "d": "Paste Prompt 3 to create the root layout, dashboard shell with sidebar, and the auth layout."}, {"n": "05", "t": "Set environment variables", "d": "Copy .env.local.example to .env.local and fill in Supabase, Anthropic, Stripe, and GitHub credentials."}, {"n": "06", "t": "Verify the build", "d": "Run: npm run dev and open localhost:3000. Then run: npm run build to verify TypeScript compiles cleanly with zero errors."}], "prompts": [{"t": "Prompt 1 — Full Project Scaffold", "d": "Creates the Next.js project, installs ALL dependencies, builds the folder structure.", "c": "You are building LAB 101 — a production-grade AI app builder platform.\n\nTASK: Initialize and fully scaffold the project.\n\nSTEP 1 — Create the Next.js 15 project:\nnpx create-next-app@latest lab101 --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\"\ncd lab101\n\nSTEP 2 — Install ALL production dependencies:\nnpm install @supabase/supabase-js @supabase/ssr @anthropic-ai/sdk stripe @stripe/stripe-js lucide-react clsx tailwind-merge class-variance-authority @radix-ui/react-slot @radix-ui/react-dialog @radix-ui/react-dropdown-menu @radix-ui/react-select @radix-ui/react-toast @radix-ui/react-tooltip @radix-ui/react-avatar @radix-ui/react-switch @radix-ui/react-separator @radix-ui/react-tabs @radix-ui/react-progress @radix-ui/react-popover @radix-ui/react-label @radix-ui/react-scroll-area @radix-ui/react-alert-dialog @radix-ui/react-collapsible zod react-hook-form @hookform/resolvers next-themes sonner date-fns @codemirror/state @codemirror/view @codemirror/lang-javascript @codemirror/lang-typescript @codemirror/lang-css @codemirror/lang-html codemirror react-resizable-panels @vercel/analytics @sentry/nextjs uuid nanoid diff recharts resend @octokit/rest @upstash/ratelimit @upstash/redis\n\nnpm install -D @types/uuid prettier prettier-plugin-tailwindcss eslint-config-prettier\n\nSTEP 3 — Create folder structure:\nmkdir -p src/app/{(auth)/{login,signup,forgot-password,reset-password},(dashboard)/{dashboard,templates,settings/{account,billing,team}},(marketing)/{pricing,showcase}}\nmkdir -p src/app/(dashboard)/project/[id]/{settings,deploy,versions,analytics}\nmkdir -p src/app/api/{ai/{generate,stream},deploy/{status,webhook},github/{connect,callback},stripe/{checkout,portal,webhook},auth/callback,security/scan}\nmkdir -p src/components/{ui,layout,dashboard,editor,preview,visual-editor,templates,billing,shared,marketing}\nmkdir -p src/lib/{supabase,ai/prompts,stripe,github,email/templates}\nmkdir -p src/{hooks,types,config,actions}\n\nSTEP 4 — Create src/config/app.ts:\nexport const APP_CONFIG = {\n  name: 'LAB 101',\n  tagline: 'Build real apps with AI. Flat pricing. Production-ready output.',\n  url: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',\n}\n\nSTEP 5 — Create .env.local.example:\nNEXT_PUBLIC_APP_URL=http://localhost:3000\nNEXT_PUBLIC_SUPABASE_URL=your_supabase_url\nNEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key\nSUPABASE_SERVICE_ROLE_KEY=your_service_role_key\nANTHROPIC_API_KEY=your_anthropic_api_key\nNEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_pk\nSTRIPE_SECRET_KEY=your_stripe_sk\nSTRIPE_WEBHOOK_SECRET=your_webhook_secret\nSTRIPE_BUILDER_PRICE_ID=price_xxx\nSTRIPE_PRO_PRICE_ID=price_xxx\nSTRIPE_TEAMS_PRICE_ID=price_xxx\nGITHUB_CLIENT_ID=your_github_client_id\nGITHUB_CLIENT_SECRET=your_github_client_secret\nVERCEL_API_TOKEN=your_vercel_token\nNEXT_PUBLIC_SENTRY_DSN=your_sentry_dsn\nRESEND_API_KEY=your_resend_key\nUPSTASH_REDIS_REST_URL=your_upstash_url\nUPSTASH_REDIS_REST_TOKEN=your_upstash_token\n\nSTEP 6 — Init git:\ngit init && git add . && git commit -m \"chore: initial LAB 101 scaffold\"\n\nAfter all steps run: npm run dev and confirm localhost:3000 loads."}, {"t": "Prompt 2 — Design System", "d": "Configures Tailwind v4 with LAB 101 brand tokens and installs all shadcn/ui components.", "c": "You are setting up the LAB 101 design system.\n\nSTEP 1 — Update tailwind.config.ts with LAB 101 brand tokens:\nExtend colors with CSS custom properties:\n  background: #09090B, surface: #111115, surface-2: #18181D\n  border: #26262E, accent: #00D97E (LAB 101 brand green)\n  text-primary: #EEEEF2, text-muted: #8888A0\n\nSTEP 2 — Update src/app/globals.css:\nDefine :root dark theme CSS variables.\nDefine .light class overrides for light theme.\nGoogle Fonts: Montserrat (headings 400-800), Poppins (body 300-500), Poppins (code 300-500).\nCustom scrollbar, smooth scrolling, selection highlight.\n\nSTEP 3 — Initialize shadcn/ui:\nnpx shadcn@latest init\n(Select: Default style, CSS variables: yes)\n\nInstall ALL components:\nnpx shadcn@latest add button card input label form select textarea checkbox switch badge avatar dialog alert-dialog dropdown-menu tooltip popover tabs separator progress skeleton toast command sheet scroll-area table pagination breadcrumb accordion collapsible\n\nSTEP 4 — Create src/components/ui/theme-provider.tsx:\nWrapper around next-themes ThemeProvider. defaultTheme=\"dark\", attribute=\"class\", enableSystem={false}\n\nSTEP 5 — Update src/app/layout.tsx:\nImport Syne, Poppins, Poppins from next/font/google.\nWrap with ThemeProvider, add Sonner Toaster (richColors, bottom-right), Vercel Analytics.\nSet full metadata: title, description, keywords, OG tags for LAB 101."}, {"t": "Prompt 3 — All Layout Shells", "d": "Creates all three layout shells: marketing, dashboard with sidebar, and centered auth.", "c": "You are building all layout shells for LAB 101.\n\nFILE 1: src/app/(marketing)/layout.tsx\nSticky header: LAB 101 logo (Syne bold) | Pricing, Showcase, Sign in links | Start free button (accent).\nFull-width content. Footer: Copyright | Privacy | Terms | Built by Muhammad Basam linked to mbasamportfolio.site\n\nFILE 2: src/app/(dashboard)/layout.tsx\nServer Component. LEFT SIDEBAR (240px):\n  LAB 101 logo at top.\n  Nav items with lucide icons: Dashboard, Templates, Settings.\n  User avatar + name at bottom with dropdown: Account, Billing, Team, Sign Out.\nTOP BAR: dynamic page title + breadcrumb + notification bell.\nMAIN AREA: flex-1, overflow-y-auto, proper padding.\nMobile: sidebar hidden, hamburger opens Sheet.\n\nFILE 3: src/app/(auth)/layout.tsx\nFull viewport height. Dark bg with subtle radial gradient using accent color.\nMax-w-md card centered. LAB 101 logo above. Back to home link at bottom.\n\nFILE 4: src/components/layout/sidebar.tsx\nusePathname() for active route. Active: accent left border + background.\ncollapsed prop for mobile. Plan badge at bottom (Free/Builder/Pro/Teams).\n\nFILE 5: src/app/not-found.tsx\nBranded 404. LAB 101 logo, 404 message, back to dashboard button."}], "tips": ["Run npm run build after every major step to catch TypeScript errors early", "Commit to Git after each working phase — you will want to roll back"], "warn": ["Do NOT use the Pages Router — 100% App Router only", "Do NOT install both @supabase/auth-helpers-nextjs and @supabase/ssr — they conflict"]}, {"id": "p01", "n": "01", "color": "blue", "title": "Database Schema & Supabase", "sub": "Deploy the complete 12-table Postgres schema, all RLS policies, storage buckets, and generate TypeScript types.", "dur": "2-3 days", "diff": "medium", "pre": ["Phase 00 complete", "Supabase project created, URL + keys in .env.local", "Supabase CLI: npm install -g supabase", "Logged in: supabase login", "Linked: supabase link --project-ref YOUR_REF"], "tech": ["Supabase", "PostgreSQL 15", "Row Level Security", "Supabase Storage", "TypeScript"], "del": ["12 tables deployed to Supabase", "All RLS policies on every table", "3 storage buckets: project-files, user-avatars, template-previews", "Auto-update triggers on updated_at", "Profile + free subscription auto-created on signup", "TypeScript types in src/types/database.ts", "Supabase client helpers in src/lib/supabase/"], "steps": [{"n": "01", "t": "Write and push schema migration", "d": "Paste Prompt 1. Claude Code writes the full SQL and pushes to Supabase."}, {"n": "02", "t": "Apply RLS policies", "d": "Paste Prompt 2. Writes and applies every Row Level Security policy."}, {"n": "03", "t": "Create storage and client helpers", "d": "Paste Prompt 3. Creates 3 storage buckets and all Supabase client files."}, {"n": "04", "t": "Generate TypeScript types", "d": "Run: supabase gen types typescript --linked > src/types/database.ts"}, {"n": "05", "t": "Verify in dashboard", "d": "Open Supabase Table Editor. Confirm all 12 tables exist. Check RLS is enabled on each."}], "prompts": [{"t": "Prompt 1 — Full 12-Table Schema", "d": "Creates every table with proper types, constraints, relationships, and database triggers.", "c": "Create file: supabase/migrations/001_schema.sql\n\nWrite SQL for all 12 tables:\n\nCREATE TABLE teams (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  name TEXT NOT NULL, slug TEXT UNIQUE NOT NULL,\n  owner_id UUID NOT NULL REFERENCES profiles(id),\n  avatar_url TEXT, created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()\n);\n\nCREATE TABLE profiles (\n  id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,\n  email TEXT NOT NULL UNIQUE, full_name TEXT, avatar_url TEXT,\n  username TEXT UNIQUE, website TEXT, bio TEXT,\n  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()\n);\n\nCREATE TABLE projects (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  user_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n  team_id UUID REFERENCES teams(id) ON DELETE SET NULL,\n  name TEXT NOT NULL, description TEXT, slug TEXT UNIQUE NOT NULL,\n  status TEXT DEFAULT 'draft' CHECK (status IN ('draft','building','ready','deployed','error')),\n  framework TEXT DEFAULT 'nextjs' CHECK (framework IN ('nextjs','react','vue')),\n  is_public BOOLEAN DEFAULT FALSE, thumbnail_url TEXT, deployed_url TEXT,\n  custom_domain TEXT, github_repo_url TEXT, github_branch TEXT DEFAULT 'main',\n  vercel_project_id TEXT, generation_count INTEGER DEFAULT 0, last_generation_at TIMESTAMPTZ,\n  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()\n);\n\nCREATE TABLE project_files (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  file_path TEXT NOT NULL, content TEXT NOT NULL, language TEXT NOT NULL, size_bytes INTEGER,\n  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW(),\n  UNIQUE(project_id, file_path)\n);\n\nCREATE TABLE generations (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  user_id UUID NOT NULL REFERENCES profiles(id),\n  prompt TEXT NOT NULL, type TEXT NOT NULL CHECK (type IN ('initial','edit','feature','fix','visual')),\n  status TEXT DEFAULT 'pending' CHECK (status IN ('pending','running','completed','failed')),\n  spec JSONB, files_generated INTEGER DEFAULT 0, tokens_used INTEGER DEFAULT 0,\n  model TEXT DEFAULT 'claude-sonnet-4-6', duration_ms INTEGER, error_message TEXT,\n  created_at TIMESTAMPTZ DEFAULT NOW(), completed_at TIMESTAMPTZ\n);\n\nCREATE TABLE project_versions (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  generation_id UUID REFERENCES generations(id),\n  version_number INTEGER NOT NULL, label TEXT, snapshot JSONB NOT NULL,\n  created_at TIMESTAMPTZ DEFAULT NOW(), UNIQUE(project_id, version_number)\n);\n\nCREATE TABLE deployments (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  user_id UUID NOT NULL REFERENCES profiles(id),\n  status TEXT DEFAULT 'pending' CHECK (status IN ('pending','building','ready','error','cancelled')),\n  provider TEXT DEFAULT 'vercel', deployment_url TEXT, deployment_id TEXT,\n  build_log TEXT, error_message TEXT,\n  triggered_at TIMESTAMPTZ DEFAULT NOW(), completed_at TIMESTAMPTZ\n);\n\nCREATE TABLE templates (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  name TEXT NOT NULL, slug TEXT UNIQUE NOT NULL, description TEXT NOT NULL,\n  category TEXT NOT NULL CHECK (category IN ('saas','ecommerce','marketing','dashboard','tool','portfolio','other')),\n  thumbnail_url TEXT, is_featured BOOLEAN DEFAULT FALSE, is_premium BOOLEAN DEFAULT FALSE,\n  use_count INTEGER DEFAULT 0, tags TEXT[], prompt_seed TEXT NOT NULL,\n  created_at TIMESTAMPTZ DEFAULT NOW()\n);\n\nCREATE TABLE subscriptions (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  user_id UUID UNIQUE NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n  stripe_customer_id TEXT UNIQUE, stripe_subscription_id TEXT UNIQUE,\n  plan TEXT DEFAULT 'free' CHECK (plan IN ('free','builder','pro','teams')),\n  status TEXT DEFAULT 'active' CHECK (status IN ('active','trialing','past_due','canceled','incomplete')),\n  current_period_start TIMESTAMPTZ, current_period_end TIMESTAMPTZ,\n  cancel_at_period_end BOOLEAN DEFAULT FALSE,\n  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()\n);\n\nCREATE TABLE team_members (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  team_id UUID NOT NULL REFERENCES teams(id) ON DELETE CASCADE,\n  user_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n  role TEXT DEFAULT 'member' CHECK (role IN ('owner','admin','member','viewer')),\n  joined_at TIMESTAMPTZ DEFAULT NOW(), UNIQUE(team_id, user_id)\n);\n\nCREATE TABLE team_invites (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  team_id UUID NOT NULL REFERENCES teams(id) ON DELETE CASCADE,\n  email TEXT NOT NULL, role TEXT DEFAULT 'member',\n  token TEXT UNIQUE NOT NULL DEFAULT encode(gen_random_bytes(32),'hex'),\n  invited_by UUID NOT NULL REFERENCES profiles(id),\n  expires_at TIMESTAMPTZ DEFAULT NOW() + INTERVAL '7 days',\n  accepted_at TIMESTAMPTZ, created_at TIMESTAMPTZ DEFAULT NOW()\n);\n\nCREATE TABLE project_collaborators (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  user_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n  role TEXT DEFAULT 'viewer' CHECK (role IN ('editor','viewer')),\n  created_at TIMESTAMPTZ DEFAULT NOW(), UNIQUE(project_id, user_id)\n);\n\n-- Auto-update triggers\nCREATE OR REPLACE FUNCTION update_updated_at() RETURNS TRIGGER AS\n$$ BEGIN NEW.updated_at = NOW(); RETURN NEW; END; $$ LANGUAGE plpgsql;\nCREATE TRIGGER trg_profiles BEFORE UPDATE ON profiles FOR EACH ROW EXECUTE FUNCTION update_updated_at();\nCREATE TRIGGER trg_projects BEFORE UPDATE ON projects FOR EACH ROW EXECUTE FUNCTION update_updated_at();\nCREATE TRIGGER trg_subs BEFORE UPDATE ON subscriptions FOR EACH ROW EXECUTE FUNCTION update_updated_at();\nCREATE TRIGGER trg_teams BEFORE UPDATE ON teams FOR EACH ROW EXECUTE FUNCTION update_updated_at();\n\n-- Auto-create profile + free subscription on signup\nCREATE OR REPLACE FUNCTION handle_new_user() RETURNS TRIGGER AS $$\nBEGIN\n  INSERT INTO profiles (id, email, full_name, avatar_url) VALUES (\n    NEW.id, NEW.email, NEW.raw_user_meta_data->>'full_name', NEW.raw_user_meta_data->>'avatar_url');\n  INSERT INTO subscriptions (user_id, plan, status) VALUES (NEW.id, 'free', 'active');\n  RETURN NEW;\nEND; $$ LANGUAGE plpgsql SECURITY DEFINER;\nCREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();\n\nAfter writing the file run: supabase db push"}, {"t": "Prompt 2 — RLS Policies", "d": "Full Row Level Security for every table. Users only access their own data.", "c": "Create file: supabase/migrations/002_rls.sql\n\nALTER TABLE profiles ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"profiles_select\" ON profiles FOR SELECT TO authenticated USING (true);\nCREATE POLICY \"profiles_update\" ON profiles FOR UPDATE TO authenticated USING (auth.uid() = id);\nCREATE POLICY \"profiles_delete\" ON profiles FOR DELETE TO authenticated USING (auth.uid() = id);\n\nALTER TABLE projects ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"projects_select\" ON projects FOR SELECT TO authenticated\n  USING (user_id = auth.uid() OR is_public = true OR\n    team_id IN (SELECT team_id FROM team_members WHERE user_id = auth.uid()));\nCREATE POLICY \"projects_insert\" ON projects FOR INSERT TO authenticated WITH CHECK (user_id = auth.uid());\nCREATE POLICY \"projects_update\" ON projects FOR UPDATE TO authenticated USING (user_id = auth.uid() OR\n    team_id IN (SELECT team_id FROM team_members WHERE user_id = auth.uid() AND role IN ('owner','admin','member')));\nCREATE POLICY \"projects_delete\" ON projects FOR DELETE TO authenticated USING (user_id = auth.uid());\n\nALTER TABLE project_files ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"files_all\" ON project_files FOR ALL TO authenticated\n  USING (project_id IN (SELECT id FROM projects WHERE user_id = auth.uid() OR is_public = true));\n\nALTER TABLE generations ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"gens_all\" ON generations FOR ALL TO authenticated USING (user_id = auth.uid());\n\nALTER TABLE project_versions ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"versions_all\" ON project_versions FOR ALL TO authenticated\n  USING (project_id IN (SELECT id FROM projects WHERE user_id = auth.uid()));\n\nALTER TABLE deployments ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"deploys_all\" ON deployments FOR ALL TO authenticated\n  USING (project_id IN (SELECT id FROM projects WHERE user_id = auth.uid()));\n\nALTER TABLE templates ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"templates_select\" ON templates FOR SELECT TO authenticated USING (true);\n\nALTER TABLE subscriptions ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"sub_select\" ON subscriptions FOR SELECT TO authenticated USING (user_id = auth.uid());\n\nALTER TABLE teams ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"teams_all\" ON teams FOR ALL TO authenticated\n  USING (owner_id = auth.uid() OR id IN (SELECT team_id FROM team_members WHERE user_id = auth.uid()));\n\nALTER TABLE team_members ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"tm_all\" ON team_members FOR ALL TO authenticated\n  USING (team_id IN (SELECT team_id FROM team_members WHERE user_id = auth.uid()));\n\nALTER TABLE team_invites ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"ti_all\" ON team_invites FOR ALL TO authenticated\n  USING (team_id IN (SELECT id FROM teams WHERE owner_id = auth.uid()));\n\nALTER TABLE project_collaborators ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"pc_all\" ON project_collaborators FOR ALL TO authenticated\n  USING (project_id IN (SELECT id FROM projects WHERE user_id = auth.uid()) OR user_id = auth.uid());\n\nRun: supabase db push"}, {"t": "Prompt 3 — Storage Buckets and Supabase Clients", "d": "Creates 3 storage buckets and all Supabase client utility files.", "c": "TASK 1: Create supabase/migrations/003_storage.sql\n\nINSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types) VALUES\n  ('project-files', 'project-files', false, 52428800, ARRAY['text/plain','text/html','text/css','application/javascript','application/json','image/*']),\n  ('user-avatars', 'user-avatars', true, 5242880, ARRAY['image/jpeg','image/png','image/webp']),\n  ('template-previews', 'template-previews', true, 10485760, ARRAY['image/jpeg','image/png','image/webp']);\n\nCREATE POLICY \"avatars_insert\" ON storage.objects FOR INSERT TO authenticated\n  WITH CHECK (bucket_id = 'user-avatars' AND name LIKE (auth.uid()::text || '%'));\nCREATE POLICY \"avatars_select\" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'user-avatars');\nCREATE POLICY \"files_all\" ON storage.objects FOR ALL TO authenticated USING (bucket_id = 'project-files');\n\nRun: supabase db push\n\nTASK 2: Create src/lib/supabase/client.ts\nimport { createBrowserClient } from '@supabase/ssr'\nimport type { Database } from '@/types/database'\nlet _client: ReturnType<typeof createBrowserClient<Database>> | null = null\nexport function getClient() {\n  if (!_client) _client = createBrowserClient<Database>(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!)\n  return _client\n}\n\nTASK 3: Create src/lib/supabase/server.ts\nimport { createServerClient } from '@supabase/ssr'\nimport { cookies } from 'next/headers'\nimport type { Database } from '@/types/database'\nexport async function createClient() {\n  const cookieStore = await cookies()\n  return createServerClient<Database>(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,\n    { cookies: { getAll: () => cookieStore.getAll(),\n        setAll: (cs) => cs.forEach(({ name, value, options }) => cookieStore.set(name, value, options)) }})\n}\n\nTASK 4: Create src/middleware.ts\nUse createServerClient to refresh sessions on every request.\nProtect: /dashboard, /project, /settings routes. Redirect to /login if no session.\nAllow without auth: /login, /signup, /forgot-password, /api/auth/callback, /api/stripe/webhook, all marketing pages.\n\nTASK 5: Create src/lib/supabase/queries.ts with helpers:\ngetUserProfile(userId), getProjects(userId), getProject(id), getProjectFiles(projectId), getUserSubscription(userId), getTemplates()\n\nRun: supabase gen types typescript --linked > src/types/database.ts"}], "tips": ["Test RLS manually in Supabase SQL editor before building UI on top of it", "Use supabase db diff to preview pending changes before pushing"], "warn": ["Teams table must be created BEFORE projects due to foreign key", "NEVER store API keys in the database"]}, {"id": "p02", "n": "02", "color": "purple", "title": "Authentication System", "sub": "Email/password, GitHub OAuth, Google OAuth, magic links, password reset, and protected routing.", "dur": "2-3 days", "diff": "medium", "pre": ["Phase 01 complete", "Supabase Auth enabled in dashboard", "GitHub OAuth App created (callback: YOUR_URL/api/auth/callback)", "Google OAuth credentials created in Google Cloud Console", "Both providers configured in Supabase Auth settings"], "tech": ["Supabase Auth", "Next.js Middleware", "Server Actions", "react-hook-form", "zod"], "del": ["Login page with email/password form and GitHub/Google OAuth buttons", "Signup with password strength indicator and email confirmation", "Forgot + reset password flow", "/api/auth/callback route for OAuth", "All Server Actions: signIn, signUp, signOut, resetPassword", "useAuth() client hook", "Middleware protecting all dashboard routes"], "steps": [{"n": "01", "t": "Build login and signup pages", "d": "Paste Prompt 1. Creates the full auth UI with validation, error states, and OAuth buttons."}, {"n": "02", "t": "Build OAuth callback and server actions", "d": "Paste Prompt 2. Creates /api/auth/callback and all auth Server Actions."}, {"n": "03", "t": "Test the complete flow", "d": "Sign up with real email, confirm, sign in, test OAuth, test password reset, sign out. Verify profile row in DB."}], "prompts": [{"t": "Prompt 1 — Login and Signup Pages", "d": "Complete auth UI with all forms, OAuth buttons, password strength, and all states.", "c": "You are building auth pages for LAB 101.\n\nFILE: src/app/(auth)/login/page.tsx\nLAB 101 logo + headline \"Welcome back\".\nEmail + password form with react-hook-form + zod.\nSchema: { email: z.string().email(), password: z.string().min(8) }\nInline field errors. Submit calls signIn action. Loading spinner.\n\"Forgot password?\" link. Divider \"or continue with\".\nGitHub OAuth button (dark). Google OAuth button (white).\nLink to /signup. Focus rings use accent #00D97E.\n\nFILE: src/app/(auth)/signup/page.tsx\nFull name, email, password, confirm password.\nLive password strength bar: Weak (red <8 chars) / Fair (amber 8+ chars) / Strong (green 8+ with uppercase+number+special).\nTerms checkbox (required). On success: show email confirmation card (do NOT redirect).\nSame OAuth buttons. Link to /login.\n\nFILE: src/app/(auth)/forgot-password/page.tsx\nEmail input + Send Reset Link button.\nOn success: show confirmation card. Error shown inline.\n\nFILE: src/app/(auth)/reset-password/page.tsx\nNew password + confirm. Reads Supabase token from URL hash.\nCalls supabase.auth.updateUser({ password }). Redirect to /login on success."}, {"t": "Prompt 2 — OAuth Callback and Server Actions", "d": "The /api/auth/callback route and all auth Server Actions.", "c": "TASK 1: Create src/app/api/auth/callback/route.ts\nimport { createClient } from '@/lib/supabase/server'\nimport { NextRequest, NextResponse } from 'next/server'\nexport async function GET(request: NextRequest) {\n  const { searchParams, origin } = new URL(request.url)\n  const code = searchParams.get('code')\n  const next = searchParams.get('next') ?? '/dashboard'\n  if (code) {\n    const supabase = await createClient()\n    const { error } = await supabase.auth.exchangeCodeForSession(code)\n    if (!error) return NextResponse.redirect(new URL(next, origin))\n  }\n  return NextResponse.redirect(new URL('/login?error=auth_failed', origin))\n}\n\nTASK 2: Create src/actions/auth.ts\n'use server'\nimport { createClient } from '@/lib/supabase/server'\nimport { redirect } from 'next/navigation'\nimport { revalidatePath } from 'next/cache'\n\nexport async function signIn(formData: FormData) {\n  const supabase = await createClient()\n  const { error } = await supabase.auth.signInWithPassword({\n    email: formData.get('email') as string, password: formData.get('password') as string })\n  if (error) return { error: error.message }\n  revalidatePath('/dashboard'); redirect('/dashboard')\n}\nexport async function signUp(formData: FormData) {\n  const supabase = await createClient()\n  const { error } = await supabase.auth.signUp({\n    email: formData.get('email') as string, password: formData.get('password') as string,\n    options: { data: { full_name: formData.get('fullName') } }})\n  if (error) return { error: error.message }\n  return { success: true }\n}\nexport async function signOut() {\n  const supabase = await createClient()\n  await supabase.auth.signOut(); redirect('/login')\n}\nexport async function signInWithOAuth(provider: 'github' | 'google') {\n  const supabase = await createClient()\n  const { data, error } = await supabase.auth.signInWithOAuth({\n    provider, options: { redirectTo: process.env.NEXT_PUBLIC_APP_URL + '/api/auth/callback' }})\n  if (error) return { error: error.message }\n  redirect(data.url)\n}\n\nTASK 3: Create src/hooks/use-auth.ts\n'use client'\nimport { useEffect, useState } from 'react'\nimport { getClient } from '@/lib/supabase/client'\nimport type { User, Session } from '@supabase/supabase-js'\nexport function useAuth() {\n  const [user, setUser] = useState<User | null>(null)\n  const [loading, setLoading] = useState(true)\n  useEffect(() => {\n    const supabase = getClient()\n    supabase.auth.getSession().then(({ data }) => {\n      setUser(data.session?.user ?? null); setLoading(false) })\n    const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {\n      setUser(session?.user ?? null) })\n    return () => subscription.unsubscribe()\n  }, [])\n  return { user, loading, isAuthenticated: !!user }\n}"}], "tips": ["Test with a real email — Supabase sends actual confirmation emails", "Add a loading skeleton to dashboard layout to prevent auth flash"], "warn": ["The /api/auth/callback route MUST be in the middleware bypass list", "Never call cookies() in Client Components"]}, {"id": "p03", "n": "03", "color": "teal", "title": "Dashboard and Project Management", "sub": "Main dashboard with project grid, create/delete flows, project cards, settings pages, and user profile.", "dur": "3-4 days", "diff": "medium", "pre": ["Phase 02 complete — users can sign in", "Database tables deployed", "Supabase query helpers in src/lib/supabase/queries.ts"], "tech": ["Next.js App Router", "Server Components", "Server Actions", "Supabase", "shadcn/ui"], "del": ["Dashboard home with stats bar and projects grid", "Empty state for new users with CTA", "Create project modal with framework picker and slug preview", "Project card with status badge and actions dropdown", "Project settings (tabbed: General, Collaborators, Integrations, Danger Zone)", "User account settings with avatar upload to Supabase Storage"], "steps": [{"n": "01", "t": "Build the dashboard home", "d": "Paste Prompt 1. Creates the projects listing page with stats, grid, and empty state."}, {"n": "02", "t": "Build create project modal", "d": "Paste Prompt 2. Creates the modal with framework picker and server action."}, {"n": "03", "t": "Build settings pages", "d": "Paste Prompt 3. Creates project settings and user account settings pages."}], "prompts": [{"t": "Prompt 1 — Dashboard Home and Project Card", "d": "The main dashboard page with stats bar, projects grid, cards, and empty state.", "c": "You are building the LAB 101 dashboard home.\n\nFILE: src/app/(dashboard)/dashboard/page.tsx\nServer Component. Get user session. Fetch projects via getProjects(userId).\nRender: StatsBar + section header with New Project button + ProjectsGrid or EmptyState.\n\nFILE: src/components/dashboard/stats-bar.tsx\n4 metric cards in a responsive row:\nTotal Projects | Deployed Apps | Plan Badge | Generations This Month\nEach: lucide icon + label + bold value + subtle accent top border.\n\nFILE: src/components/dashboard/project-card.tsx\nProps: project: Project\nThumbnail or gradient placeholder (hsl from project name seed).\nProject name (bold, truncated). Status badge: draft(gray) | building(amber+pulse) | ready(green) | deployed(blue) | error(red).\n\"Updated X ago\" using date-fns. Framework badge.\nIf deployed: clickable URL with external icon.\n3-dot DropdownMenu: Open Editor | Settings | Duplicate | Delete.\nCard click navigates to /project/{id}. Hover: scale(1.01) + accent border glow.\n\nFILE: src/components/shared/empty-state.tsx\nTitle: \"No projects yet\". Description: \"Build your first app with AI in under a minute.\"\nCTA: Create your first project button. Below: \"Or start from a template\" link.\n\nFILE: src/actions/project.ts\ncreateProject(name, description, framework):\n  Unique slug: name lowercase dashes + nanoid(6). INSERT into projects. revalidatePath. Return { id }.\ndeleteProject(id):\n  Verify ownership. DELETE project (cascades). revalidatePath."}, {"t": "Prompt 2 — Create Project Modal", "d": "New project modal with framework picker, live slug preview, and server action.", "c": "FILE: src/components/dashboard/create-project-modal.tsx\nshadcn/ui Dialog. react-hook-form + zod.\nSchema: { name: z.string().min(2).max(50), description: z.string().max(200).optional(), framework: z.enum(['nextjs','react','vue']) }\n\nProject Name input. Description textarea. Framework: 3 clickable cards:\n  Next.js (recommended badge) | React | Vue. Selected: accent border + checkmark.\nSlug preview (read-only, auto-updates): \"lab101.dev/{slug}\". Monospace font.\nCollapsible Advanced: public toggle, initial prompt hint.\nFooter: Cancel | Create Project (accent, loading spinner).\n\nOn submit: call createProject action. On success: close + router.push to /project/{newId}.\nOn error: toast.error(message)."}, {"t": "Prompt 3 — Project Settings and User Account", "d": "Tabbed project settings and user account settings with avatar upload.", "c": "TASK 1: src/app/(dashboard)/project/[id]/settings/page.tsx\nTabbed settings (shadcn Tabs): General | Collaborators | Integrations | Danger Zone\n\nTAB General: name (saves on blur), description, visibility toggle, thumbnail upload, Save button.\nTAB Collaborators: members table with role dropdown + Remove. Invite: email + role + Invite button. Pending invites with Revoke.\nTAB Integrations: GitHub connect/disconnect, Custom domain with DNS instructions + verification badge.\nTAB Danger Zone: Delete Project red button -> AlertDialog \"Type project name to confirm\" -> deleteProject action -> redirect.\n\nTASK 2: src/app/(dashboard)/settings/account/page.tsx\nAvatar: circular preview, click to upload to user-avatars bucket. Updates profiles.avatar_url.\nFull name, username (uniqueness check, slug format), bio (160 char counter), website, email (read-only).\nSave Profile -> updateProfile action -> success toast.\nPassword change: current + new + confirm -> supabase.auth.updateUser.\nDanger: Delete Account -> AlertDialog requiring email to confirm."}], "tips": ["Use optimistic updates for quick actions to feel instant", "Prefetch /project/{id} on card hover with Next.js Link prefetch"], "warn": ["Project slugs must be globally unique — validate at DB level AND client", "Always require typed confirmation before destructive actions"]}, {"id": "p04", "n": "04", "color": "amber", "title": "AI Generation Engine", "sub": "The core AI layer — spec-first pipeline, streaming via SSE, per-project context memory, and generation logging.", "dur": "4-5 days", "diff": "hard", "pre": ["Phase 03 complete — dashboard and projects working", "ANTHROPIC_API_KEY in .env.local", "project_files and generations tables deployed"], "tech": ["Anthropic claude-sonnet-4-6", "Server-Sent Events", "Spec-first orchestration", "Zod schemas", "TypeScript"], "del": ["Spec generation: user prompt to structured JSON app spec", "Code generation: spec to full React/TypeScript file tree", "Streaming API route /api/ai/stream with SSE progress events", "Per-project context memory across sessions", "Generation logging to database with token tracking", "Error recovery with 3-retry exponential backoff", "useGeneration() client hook consuming the SSE stream"], "steps": [{"n": "01", "t": "Build the Anthropic client and prompt system", "d": "Paste Prompt 1. Creates the base client, prompt templates, and context manager."}, {"n": "02", "t": "Build the generation pipeline", "d": "Paste Prompt 2. Creates the spec-first orchestrator, SSE API route, and client hook."}, {"n": "03", "t": "Test end to end", "d": "Type: Build a todo app with dark theme. Verify: spec generates, then files, then saved to project_files."}], "prompts": [{"t": "Prompt 1 — Anthropic Client, Prompts and Context", "d": "The Anthropic client wrapper, all prompt templates, and per-project context memory.", "c": "FILE: src/lib/ai/anthropic.ts\nimport Anthropic from '@anthropic-ai/sdk'\nconst client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })\n\nexport async function createCompletion(params: {\n  system: string; user: string; maxTokens?: number; onChunk?: (text: string) => void }) {\n  let attempt = 0\n  while (attempt < 3) {\n    try {\n      if (params.onChunk) {\n        const stream = client.messages.stream({\n          model: 'claude-sonnet-4-6', max_tokens: params.maxTokens ?? 8192,\n          system: params.system, messages: [{ role: 'user', content: params.user }] })\n        let full = ''\n        for await (const chunk of stream) {\n          if (chunk.type === 'content_block_delta' && chunk.delta.type === 'text_delta') {\n            full += chunk.delta.text; params.onChunk(chunk.delta.text) } }\n        return { text: full }\n      } else {\n        const msg = await client.messages.create({\n          model: 'claude-sonnet-4-6', max_tokens: params.maxTokens ?? 8192,\n          system: params.system, messages: [{ role: 'user', content: params.user }] })\n        return { text: msg.content[0].type === 'text' ? msg.content[0].text : '' }\n      }\n    } catch (err: any) {\n      if (err?.status === 529 && attempt < 2) {\n        await new Promise(r => setTimeout(r, 2000 * (attempt + 1))); attempt++; continue }\n      throw err\n    }\n  }\n  throw new Error('Max retries exceeded')\n}\n\nFILE: src/lib/ai/prompts/spec.ts\nExport SPEC_SYSTEM constant: the system prompt that tells Claude to return ONLY pure JSON matching this shape:\n{\n  appName: string, appType: 'web-app'|'dashboard'|'landing-page'|'saas'|'tool',\n  description: string,\n  pages: Array<{ path: string, name: string, description: string, components: string[], hasAuth: boolean }>,\n  features: string[], dataModels: Array<{ name: string, fields: Array<{ name: string, type: string, required: boolean }> }>,\n  needsAuth: boolean, needsDatabase: boolean, colorScheme: { primary: string, background: string, text: string },\n  mainComponents: string[]\n}\nCRITICAL: Tell Claude to return ONLY valid JSON — no markdown fences, no explanation whatsoever.\n\nFILE: src/lib/ai/prompts/codegen.ts\nExport buildCodeGenSystem(existingFilePaths: string[]): string\nReturns system prompt: write ONLY file content, no explanation, no markdown, TypeScript strict, Tailwind for ALL styling, shadcn/ui from @/components/ui/*, lucide-react for icons, no 'any' types.\n\nFILE: src/lib/ai/context.ts\nClass ProjectContext: rolling window of last 5 generation summaries.\naddGeneration(prompt: string, files: string[]): void\ngetContextString(): string — formatted history for Claude context."}, {"t": "Prompt 2 — Generation Pipeline, SSE Route and Client Hook", "d": "The full orchestrator, streaming API endpoint, and useGeneration React hook.", "c": "FILE: src/lib/ai/pipeline.ts\nexport type GenerationEvent = {\n  step: 'analyzing'|'planning'|'generating'|'saving'|'complete'|'error'\n  message: string; progress: number; currentFile?: string; totalFiles?: number; error?: string }\n\nexport async function runGeneration(params: {\n  projectId: string; userId: string; prompt: string; type: string; emit: (e: GenerationEvent) => void })\n\nSteps in the pipeline:\n1. emit analyzing (10%) -> call createCompletion with SPEC_SYSTEM, parse JSON spec from response text\n2. emit planning (25%) -> determine files to generate based on spec + type\n   For 'initial': src/app/layout.tsx, src/app/page.tsx, src/app/globals.css, src/lib/utils.ts + components from spec.mainComponents\n   For 'edit': only affected components\n3. For each file emit generating with currentFile + progress 25-85% -> call createCompletion with buildCodeGenSystem\n4. emit saving (88%) -> upsert all files to project_files table using Supabase\n5. Create project_version snapshot (version_number = max + 1, label = prompt.slice(0,80))\n6. Update generations table: status='completed', files_generated count, completed_at\n7. Update projects table: status='ready', last_generation_at\n8. emit complete (100%)\nOn any error: update generation status='failed', emit error event.\n\nFILE: src/app/api/ai/stream/route.ts\nexport const maxDuration = 300  // Requires Vercel Pro\n\nexport async function POST(req: NextRequest) {\n  const supabase = await createClient()\n  const { data: { user } } = await supabase.auth.getUser()\n  if (!user) return new Response('Unauthorized', { status: 401 })\n\n  const { projectId, prompt, type } = await req.json()\n  if (!projectId || !prompt) return new Response('Bad Request', { status: 400 })\n\n  // Check free plan limit: 10 generations/month\n  const { data: sub } = await supabase.from('subscriptions').select('plan').eq('user_id', user.id).single()\n  if (sub?.plan === 'free') {\n    const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()\n    const { count } = await supabase.from('generations')\n      .select('*', { count: 'exact', head: true }).eq('user_id', user.id).gte('created_at', monthStart)\n    if ((count ?? 0) >= 10) return new Response(JSON.stringify({ error: 'limit_reached' }), { status: 402 }) }\n\n  const encoder = new TextEncoder()\n  const stream = new ReadableStream({\n    async start(controller) {\n      const send = (event: GenerationEvent) =>\n        controller.enqueue(encoder.encode('data: ' + JSON.stringify(event) + '\n\n'))\n      try { await runGeneration({ projectId, userId: user.id, prompt, type: type ?? 'initial', emit: send }) }\n      catch (e: any) { send({ step: 'error', message: e.message, progress: 0 }) }\n      controller.enqueue(encoder.encode('data: [DONE]\n\n'))\n      controller.close() } })\n\n  return new Response(stream, { headers: {\n    'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'Connection': 'keep-alive' } })\n}\n\nFILE: src/hooks/use-generation.ts\n'use client'\nimport { useState } from 'react'\n\nexport function useGeneration(projectId: string) {\n  const [status, setStatus] = useState<string>('idle')\n  const [progress, setProgress] = useState(0)\n  const [message, setMessage] = useState('')\n  const [error, setError] = useState<string | null>(null)\n\n  const generate = async (prompt: string, type = 'edit') => {\n    setStatus('analyzing'); setProgress(0); setError(null)\n    const res = await fetch('/api/ai/stream', {\n      method: 'POST', headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ projectId, prompt, type }) })\n    if (res.status === 402) { setError('limit_reached'); setStatus('error'); return }\n    if (!res.body) return\n    const reader = res.body.getReader()\n    const decoder = new TextDecoder()\n    let buffer = ''\n    while (true) {\n      const { done, value } = await reader.read()\n      if (done) break\n      buffer += decoder.decode(value, { stream: true })\n      const lines = buffer.split('\n\n'); buffer = lines.pop() ?? ''\n      for (const line of lines) {\n        if (!line.startsWith('data: ')) continue\n        const raw = line.slice(6)\n        if (raw === '[DONE]') { setStatus('complete'); return }\n        try { const evt = JSON.parse(raw); setStatus(evt.step); setProgress(evt.progress); setMessage(evt.message) } catch {} } } }\n\n  return { generate, status, progress, message, error, isGenerating: status !== 'idle' && status !== 'complete' && status !== 'error' }\n}"}], "tips": ["The spec-first approach reduces cascading errors by 70% — do not skip it", "Set maxDuration = 300 — you MUST be on Vercel Pro for this"], "warn": ["NEVER expose ANTHROPIC_API_KEY to the client — all AI calls must be server-side only", "SSE times out at 10s on Vercel Hobby plan — upgrade to Pro before testing"]}, {"id": "p05", "n": "05", "color": "coral", "title": "Project Editor Interface", "sub": "3-panel resizable editor: AI chat on left, live preview center, code view with file tree on right.", "dur": "4-5 days", "diff": "hard", "pre": ["Phase 04 complete — AI generation pipeline working", "At least one successful test generation in a project", "react-resizable-panels and CodeMirror installed from Phase 00"], "tech": ["react-resizable-panels", "CodeMirror 6", "SSE client", "shadcn/ui", "Tailwind CSS"], "del": ["Editor page route fetching project + files server-side", "3-panel resizable layout using react-resizable-panels", "Generation progress overlay with animated step indicators", "Chat panel with message history, type selector, quick-start chips", "Preview pane with iframe and desktop/tablet/mobile viewport toggle", "Code view with file tree and CodeMirror syntax highlighting"], "steps": [{"n": "01", "t": "Build editor shell and page route", "d": "Paste Prompt 1. Creates the page route and 3-panel layout."}, {"n": "02", "t": "Build chat panel", "d": "Paste Prompt 2. Creates the full AI chat UI with generation progress overlay."}, {"n": "03", "t": "Build preview and code view", "d": "Paste Prompt 3. Creates the iframe preview and CodeMirror editor with file tree."}, {"n": "04", "t": "Wire everything", "d": "Verify: type a prompt in chat, generation runs, preview updates, code view shows all files."}], "prompts": [{"t": "Prompt 1 — Editor Shell and Page Route", "d": "The project page route and the 3-panel resizable EditorShell.", "c": "FILE: src/app/(dashboard)/project/[id]/page.tsx\nServer Component. Get user from Supabase auth, redirect to /login if none.\nFetch project by ID, redirect to /dashboard if not found or not owned by user.\nFetch all project_files. Return: <EditorShell project={project} initialFiles={files ?? []} />\n\nFILE: src/components/editor/editor-shell.tsx\n'use client'\nimport { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'\nimport { useState } from 'react'\nimport { useGeneration } from '@/hooks/use-generation'\n\nState: files (starts with initialFiles, refreshed after generation), activeFile, viewportMode ('desktop'|'tablet'|'mobile'), chatHistory.\n\nLayout (full screen, flex column):\nEDITOR TOP BAR (h-12, border-bottom):\n  Left: back arrow to /dashboard | project name (editable inline)\n  Center: status badge | \"Last generated X mins ago\"\n  Right: versions button | deploy button (blue) | share button\n\n3-PANEL (PanelGroup direction=\"horizontal\", flex-1):\n  Panel 1 (25%, min 20%, max 40%): <ChatPanel>\n  PanelResizeHandle (2px, accent on hover)\n  Panel 2 (45%, min 30%): <PreviewPane> with <GenerationOverlay> when isGenerating\n  PanelResizeHandle\n  Panel 3 (30%, min 20%, max 50%): <CodeView>\n\nFILE: src/components/editor/generation-progress.tsx\nOverlay over preview when isGenerating. Semi-transparent dark bg.\nLAB 101 logo + animate-pulse. Step list: Analyzing | Planning | Generating | Saving | Complete.\nCurrent step highlighted accent. \"Writing src/components/X.tsx...\" current file.\nshadcn Progress bar 0-100%. Cannot dismiss while generating."}, {"t": "Prompt 2 — Chat Panel", "d": "The AI chat interface with message history, quick-starts, and type selector.", "c": "FILE: src/components/editor/chat-panel.tsx\n'use client'\nProps: projectId, onGenerate(prompt, type), generationState\n\nHEADER: \"AI Assistant\" + \"claude-sonnet-4-6\" badge + clear history button.\nMESSAGES AREA (flex-1, overflow-y-auto):\n  Empty state: 4 quick-start chips in 2-col grid:\n    \"Build a todo app with dark mode\" | \"Add user authentication\"\n    \"Create a dashboard with charts\" | \"Build a SaaS landing page\"\n  Clicking chip fills input. Auto-scrolls to bottom.\n\nFILE: src/components/editor/chat-message.tsx\nUser: right-aligned, accent bg, dark text.\nAssistant loading: left-aligned, 3 animated dots.\nAssistant success: left-aligned, surface-2 bg, \"Generated X files\" + file chips.\nAssistant error: red bg, error message + Retry button.\n\nBOTTOM INPUT AREA:\nType selector pills above input: Edit | Add Feature | Fix Bug | Rebuild. Selected: accent bg.\nTextarea (auto-resize 1-4 rows). Disabled when isGenerating.\nCmd+Enter shortcut. Send button (accent, disabled when empty or generating).\nCharacter count shows when over 200 chars.\n\nOn send:\n1. Add user message instantly (optimistic)\n2. Add loading assistant message\n3. Call onGenerate(prompt, selectedType)\n4. On complete: replace loading with success/error"}, {"t": "Prompt 3 — Preview Pane and Code View", "d": "Live iframe preview with toolbar and CodeMirror file editor with file tree.", "c": "FILE: src/components/preview/preview-pane.tsx\n'use client'\nTOOLBAR: URL display | viewport toggle (Desktop 1280px / Tablet 768px / Mobile 375px) | Refresh | Open in tab.\nIFRAME: width controlled by mode. Builds srcdoc from project files (inject globals.css as style, page.tsx content).\nError overlay: catch iframe errors via window.addEventListener('message'). Red banner + \"Fix with AI\" button.\n\nFILE: src/components/editor/code-view.tsx\n'use client'\nPanelGroup direction=\"horizontal\": LEFT (30%) file tree | RIGHT (70%) CodeMirror.\n\nFILE TREE: group by directory (app/ | components/ | lib/).\nFile row: icon + filename. Active: accent highlight. Click: onFileSelect.\n\nCODEMIRROR:\nimport { EditorView, basicSetup } from 'codemirror'\nAuto-detect language by extension:\n  .tsx/.jsx -> javascript({ jsx: true, typescript: true })\n  .ts -> javascript({ typescript: true })\n  .css -> css()  .html -> html()\nCustom dark theme: #09090B background, #EEEEF2 text, #00D97E selection.\nFeatures: line numbers, bracket matching, fold gutter, read-only by default.\nTop-right overlay: \"Edit with AI\" button (pre-fills chat) + Copy button."}], "tips": ["Use CSS containment on the preview iframe wrapper to prevent style bleed", "Debounce preview refresh to 800ms — don't rebuild on every file update"], "warn": ["iframe sandbox must include allow-scripts or React code will not run in preview", "maxDuration = 300 MUST be set or Vercel cuts SSE at 10 seconds"]}, {"id": "p06", "n": "06", "color": "teal", "title": "Version History and Restore", "sub": "Full project snapshots on every generation, visual version browser, diff view, and one-click restore.", "dur": "1-2 days", "diff": "low", "pre": ["Phase 05 complete — generation pipeline saving project_versions", "At least 2 versions in a test project"], "tech": ["Supabase", "React", "diff (npm)", "shadcn/ui", "date-fns"], "del": ["Version history page listing all snapshots", "Version card: number, timestamp, prompt excerpt, file count", "One-click restore to any version", "Diff view showing added/removed/modified files", "Restore creates new version labeled Restored from v{n}"], "steps": [{"n": "01", "t": "Build the versions page and restore flow", "d": "Paste Prompt 1. Creates the full version history UI, diff view, and restore server action."}], "prompts": [{"t": "Prompt 1 — Version History and One-Click Restore", "d": "Complete version timeline with diff view and restore functionality.", "c": "FILE: src/app/(dashboard)/project/[id]/versions/page.tsx\nServer Component. Fetch all project_versions ordered by version_number DESC. Pass to VersionHistory.\n\nFILE: src/components/editor/version-history.tsx\n'use client'\n2-column layout: LEFT (35%) scrollable version list | RIGHT (65%) diff view.\n\nVERSION CARD:\n  \"#3\" badge (accent bg). Timestamp \"2 hours ago\" (formatDistanceToNow).\n  Prompt excerpt first 80 chars. File count badge.\n  \"Current\" badge (green) on latest. Restore button (disabled on current). Compare toggle.\n\nRESTORE FLOW:\n  Click Restore -> AlertDialog: \"Restore to version #3? Creates new version with files from v3.\"\n  On confirm: restoreVersion server action.\n    Read snapshot from project_versions. Upsert all files to project_files.\n    Insert new project_version: label \"Restored from v{n}\", version_number = max + 1.\n    Update project.status = 'ready'. revalidatePath.\n  Show success toast, redirect to editor.\n\nDIFF VIEW (when Compare clicked):\n  Using 'diff' npm package. Compare current vs selected version.\n  Show: Added (green dot + name) | Removed (red dot + name) | Modified (amber dot + name + \"N lines changed\").\n  Click file: show unified diff with green additions, red deletions.\n\nFILE: src/actions/project.ts\nAdd restoreVersion(projectId: string, versionId: string):\n  Auth + ownership check. Fetch version.snapshot. Upsert all files. Create new version. revalidatePath."}], "tips": ["Limit stored versions to 30 per project on free plan with a background cleanup function"], "warn": []}, {"id": "p07", "n": "07", "color": "blue", "title": "GitHub Integration", "sub": "Two-way GitHub sync — OAuth connect, push every generation as a commit, pull changes back, branch management.", "dur": "2-3 days", "diff": "medium", "pre": ["GitHub OAuth App created at github.com/settings/developers", "Callback URL: YOUR_APP_URL/api/github/callback", "GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in .env.local"], "tech": ["@octokit/rest", "GitHub REST API v3", "Supabase", "Next.js API routes"], "del": ["GitHub OAuth connect/disconnect flow", "github_tokens table for secure token storage", "Repository selector (search + connect existing or create new)", "Auto-push to GitHub after every successful generation", "Pull from GitHub to sync manual edits back", "Branch selector and branch creation"], "steps": [{"n": "01", "t": "Create github_tokens table", "d": "Run migration 004_github_tokens.sql to store OAuth tokens."}, {"n": "02", "t": "Build OAuth connect flow", "d": "Paste Prompt 1. Creates connect/callback routes and the repo selector UI."}, {"n": "03", "t": "Build push and pull sync", "d": "Paste Prompt 2. Creates Octokit-powered sync operations."}], "prompts": [{"t": "Prompt 1 — GitHub OAuth and Connect UI", "d": "OAuth flow, token storage, and repo selector in project settings.", "c": "TASK 1: Create supabase/migrations/004_github_tokens.sql\nCREATE TABLE github_tokens (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  user_id UUID UNIQUE NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n  access_token TEXT NOT NULL, github_username TEXT, github_avatar_url TEXT,\n  created_at TIMESTAMPTZ DEFAULT NOW());\nALTER TABLE github_tokens ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"gh_own\" ON github_tokens FOR ALL TO authenticated USING (user_id = auth.uid());\nsupabase db push\n\nTASK 2: src/app/api/github/connect/route.ts (GET)\nconst params = new URLSearchParams({\n  client_id: process.env.GITHUB_CLIENT_ID!,\n  scope: 'repo',\n  redirect_uri: process.env.NEXT_PUBLIC_APP_URL + '/api/github/callback' })\nreturn NextResponse.redirect('https://github.com/login/oauth/authorize?' + params.toString())\n\nTASK 3: src/app/api/github/callback/route.ts (GET)\nExchange code for token: POST https://github.com/login/oauth/access_token.\nGET https://api.github.com/user for username and avatar. Upsert into github_tokens.\nRedirect to /settings?github=connected.\n\nTASK 4: src/lib/github/client.ts\nimport { Octokit } from '@octokit/rest'\nexport async function getGitHubClient(userId: string) {\n  const supabase = await createClient()\n  const { data } = await supabase.from('github_tokens').select('access_token').eq('user_id', userId).single()\n  if (!data?.access_token) throw new Error('GitHub not connected')\n  return new Octokit({ auth: data.access_token })\n}\n\nTASK 5: Update project settings Integrations tab.\nNOT CONNECTED: Show Connect GitHub button linking to /api/github/connect.\nCONNECTED: GitHub avatar + username. Repo selector (fetch from GET /user/repos).\nBranch selector (fetch GET /repos/{owner}/{repo}/branches). Disconnect button."}, {"t": "Prompt 2 — Push and Pull Sync", "d": "GitHub push (generation to commit) and pull (repo to project_files) operations.", "c": "FILE: src/lib/github/sync.ts\nimport { getGitHubClient } from './client'\nimport { createClient } from '@/lib/supabase/server'\n\nexport async function pushToGitHub(params: { userId: string; projectId: string; message: string }) {\n  const octokit = await getGitHubClient(params.userId)\n  const supabase = await createClient()\n  const { data: project } = await supabase.from('projects').select('*').eq('id', params.projectId).single()\n  if (!project?.github_repo_url) throw new Error('No GitHub repo connected')\n  const [owner, repo] = project.github_repo_url.replace('https://github.com/', '').split('/')\n  const branch = project.github_branch ?? 'main'\n  const { data: files } = await supabase.from('project_files').select('*').eq('project_id', params.projectId)\n  if (!files?.length) return\n  const { data: ref } = await octokit.git.getRef({ owner, repo, ref: 'heads/' + branch })\n  const latestSha = ref.object.sha\n  const blobs = await Promise.all(files.map(f => octokit.git.createBlob({\n    owner, repo, content: Buffer.from(f.content).toString('base64'), encoding: 'base64' })))\n  const { data: tree } = await octokit.git.createTree({ owner, repo, base_tree: latestSha,\n    tree: files.map((f, i) => ({ path: f.file_path.replace(/^\\//, ''), mode: '100644' as const, type: 'blob' as const, sha: blobs[i].data.sha })) })\n  const { data: commit } = await octokit.git.createCommit({ owner, repo, message: params.message, tree: tree.sha, parents: [latestSha] })\n  await octokit.git.updateRef({ owner, repo, ref: 'heads/' + branch, sha: commit.sha })\n  return { sha: commit.sha, url: commit.html_url }\n}\n\nexport async function pullFromGitHub(params: { userId: string; projectId: string }) {\n  const octokit = await getGitHubClient(params.userId)\n  const supabase = await createClient()\n  const { data: project } = await supabase.from('projects').select('*').eq('id', params.projectId).single()\n  if (!project?.github_repo_url) throw new Error('No GitHub repo connected')\n  const [owner, repo] = project.github_repo_url.replace('https://github.com/', '').split('/')\n  const { data: treeData } = await octokit.git.getTree({ owner, repo, tree_sha: project.github_branch ?? 'main', recursive: '1' })\n  let updated = 0\n  for (const item of treeData.tree.filter(t => t.type === 'blob' && t.path && t.sha)) {\n    const { data: blob } = await octokit.git.getBlob({ owner, repo, file_sha: item.sha! })\n    const content = Buffer.from(blob.content, 'base64').toString('utf-8')\n    await supabase.from('project_files').upsert({ project_id: params.projectId, file_path: '/' + item.path, content, language: item.path!.split('.').pop() ?? 'text' }, { onConflict: 'project_id,file_path' })\n    updated++ }\n  return { filesUpdated: updated }\n}\n\nAdd sync buttons to editor top bar: GitHub icon opens Popover with Push + Pull + last synced time.\nAuto-push in pipeline.ts after saving step if project.github_repo_url is set."}], "tips": ["Encrypt GitHub access tokens at rest using AES-256 — they have write access to user repos"], "warn": ["GitHub Trees API has a 7MB limit per push — batch files across multiple commits for large projects"]}, {"id": "p08", "n": "08", "color": "purple", "title": "Deployment Pipeline", "sub": "One-click deploy to Vercel, live build logs, deployment history with rollback, and custom domains.", "dur": "3-4 days", "diff": "hard", "pre": ["Phase 07 complete — GitHub integration working", "VERCEL_API_TOKEN in .env.local", "deployments table in database"], "tech": ["Vercel REST API v13", "Next.js API routes", "SSE polling", "Supabase"], "del": ["Deploy button with 3 states: idle/deploying/success/error", "Deployment progress panel with live build log polling", "Deployment history page with rollback", "Vercel webhook handler for status updates", "Custom domain flow with DNS instructions", "Preview URL auto-generated on every generation"], "steps": [{"n": "01", "t": "Build deploy API route", "d": "Paste Prompt 1. Creates the Vercel deployment trigger and status endpoint."}, {"n": "02", "t": "Build deploy UI", "d": "Paste Prompt 2. Creates the deploy button, progress panel, history page."}, {"n": "03", "t": "Build webhook handler and custom domains", "d": "Paste Prompt 3. Handles Vercel status events and custom domain flow."}], "prompts": [{"t": "Prompt 1 — Vercel Deploy API", "d": "Vercel deployment trigger and status polling endpoint.", "c": "FILE: src/app/api/deploy/route.ts (POST)\nBody: { projectId: string }\n1. Auth + ownership check.\n2. Plan check: free users max 3 total deployments.\n3. Project must have github_repo_url, else return 400.\n4. Push to GitHub: pushToGitHub({ userId, projectId, message: 'LAB 101: Deploy' }).\n5. Parse [owner, repo] from project.github_repo_url.\n6. Call Vercel API:\n   POST https://api.vercel.com/v13/deployments\n   Headers: Authorization: Bearer VERCEL_API_TOKEN, Content-Type: application/json\n   Body: { name: project.slug, gitSource: { type: 'github', org: owner, repo, ref: project.github_branch ?? 'main' }, target: 'production', projectSettings: { framework: 'nextjs' } }\n7. Create deployments record: status='building', deployment_id=vercelData.id.\n8. Return { deploymentId: dbRecord.id, vercelId: vercelData.id }.\n\nFILE: src/app/api/deploy/status/route.ts (GET)\nQuery: ?deploymentId={db_id}\nFetch deployment from DB. Call GET https://api.vercel.com/v13/deployments/{vercelId}.\nIf status changed: update DB. If ready: update project.deployed_url + project.status='deployed'.\nReturn { status, url, buildLog: last 60 lines }."}, {"t": "Prompt 2 — Deploy Button and History", "d": "The deploy button state machine, live log panel, and deployment history page.", "c": "FILE: src/components/editor/deploy-button.tsx\n'use client'\nState machine: 'idle' | 'deploying' | 'success' | 'error'\n\nIDLE: Blue button, rocket icon, text \"Deploy\".\nDEPLOYING: \"Deploying...\" spinner. Opens Sheet from right with:\n  Step list: GitHub Push / Creating / Building / Deploying with status icons.\n  Live log textarea (monospace, auto-scroll). Polls /api/deploy/status every 3s. Cancel button.\nSUCCESS: Green \"Deployed ✓\". Production URL link. Resets to idle after 5s.\nERROR: Red \"Deploy failed\". Error message + Retry button.\n\nClicking Deploy:\n1. POST /api/deploy with projectId.\n2. Start polling /api/deploy/status.\n3. Update step states as status changes.\n\nFILE: src/app/(dashboard)/project/[id]/deploy/page.tsx\nDeployment history table.\nColumns: Status | URL | Triggered | Duration | Actions.\nEach row: status badge | URL link (on ready) | timestamp | duration | Rollback button."}, {"t": "Prompt 3 — Webhook and Custom Domains", "d": "Vercel webhook handler and custom domain setup flow.", "c": "FILE: src/app/api/deploy/webhook/route.ts (POST)\nNo auth — Vercel calls directly.\nParse deployment event. Match to DB record by deployment_id. Update status + url.\nIf ready: update projects.deployed_url.\n\nCustom Domain section in project settings Integrations tab:\nInput: yourdomain.com (validate domain format).\nOn connect: POST https://api.vercel.com/v10/projects/{vercelProjectId}/domains with { name: domain }.\nSave custom_domain to project record.\n\nShow DNS instructions card:\n  Type: CNAME | Name: @ | Value: cname.vercel-dns.com | Copy button.\n\nVerification status badge: Pending (gray) / Verifying (amber) / Active (green).\nPoll every 30s: GET https://api.vercel.com/v10/projects/{vercelProjectId}/domains/{domain}.\nCheck verified field. Update badge accordingly.\n\nDisconnect: Delete from Vercel API + clear project.custom_domain in DB."}], "tips": ["Add a copy-to-clipboard button on the production URL — most common action post-deploy"], "warn": ["NEVER point Vercel webhooks to localhost — use ngrok during development", "Custom domain SSL can take up to 24 hours — tell users this clearly"]}, {"id": "p09", "n": "09", "color": "amber", "title": "Template Library", "sub": "10 production-quality starter templates seeded with real prompts, browser with filtering, and one-click project creation.", "dur": "2-3 days", "diff": "low", "pre": ["Phase 04 complete — generation pipeline working", "templates table deployed", "template-previews storage bucket created"], "tech": ["Supabase", "Next.js Server Components", "SQL seed migrations"], "del": ["10 templates seeded with detailed generation prompts", "Template browser with category filtering and search", "Template preview modal", "One-click Use Template: creates project and triggers generation", "Featured templates section on dashboard home"], "steps": [{"n": "01", "t": "Seed all 10 templates", "d": "Paste Prompt 1. Runs the SQL migration inserting all 10 templates."}, {"n": "02", "t": "Build the template browser UI", "d": "Paste Prompt 2. Creates the gallery page with filters and one-click use flow."}], "prompts": [{"t": "Prompt 1 — Seed 10 Production Templates", "d": "SQL migration inserting all 10 templates with real, detailed generation prompts.", "c": "Create supabase/migrations/005_templates.sql\n\nINSERT INTO templates (name, slug, description, category, is_featured, tags, prompt_seed) VALUES\n\n('SaaS Dashboard', 'saas-dashboard', 'Analytics dashboard with KPI cards, charts, user table', 'dashboard', true, ARRAY['saas','analytics','dark'],\n'Build a SaaS analytics dashboard: sidebar nav (Dashboard, Analytics, Users, Billing, Settings with icons); stats row: MRR $24.5K, Active Users 1847, Churn 2.3%, NPS 67 with trend arrows; line chart for 12-month revenue using recharts; bar chart for weekly signups; recent activity feed; customers table (avatar, name, plan badge Free/Pro/Enterprise, MRR, actions menu); dark theme #09090B, accent #00D97E. Use shadcn/ui throughout.'),\n\n('SaaS Landing Page', 'saas-landing', 'High-converting marketing page with pricing and testimonials', 'marketing', true, ARRAY['landing','saas','pricing'],\n'Build a SaaS landing page: sticky header (logo, nav, Sign In + Start Free); hero with bold Syne headline, subheadline, email CTA, product screenshot; customer logos bar; 3-column features with icons; pricing cards (Free/Pro/Enterprise); 3 testimonial cards with stars; FAQ accordion; final CTA; footer with 4 columns. Dark theme, green accent.'),\n\n('E-commerce Store', 'ecommerce-store', 'Full online store with product grid, cart, and checkout', 'ecommerce', true, ARRAY['store','shop','cart'],\n'Build an e-commerce store: header with logo, search, cart badge; product listing with sidebar filters (category, price range) and product grid (image, name, price, rating, Add to Cart); product detail (image gallery, variants, quantity, tabs); slide-out cart drawer; checkout (shipping form + order summary); order confirmation. Clean minimal style.'),\n\n('Task Manager', 'task-manager', 'Kanban board with drag-and-drop task cards', 'tool', false, ARRAY['kanban','tasks','productivity'],\n'Build a kanban task manager: board with 4 columns (To Do, In Progress, In Review, Done); task cards (title, priority badge High/Medium/Low, assignee avatar, due date); Add Task modal with full form; drag handles; column task counts. Dark theme, purple accent.'),\n\n('Blog Platform', 'blog-platform', 'Blog with public frontend and admin CMS', 'marketing', false, ARRAY['blog','cms','content'],\n'Build a blog: PUBLIC: homepage hero with featured article, article grid (cover, title, excerpt, tags), individual article with table of contents sidebar, author bio; ADMIN at /admin: articles table (title, status Draft/Published, date, edit/delete); article editor (title, rich text toolbar Bold/Italic/Heading/Link, tags, cover upload, Save/Publish). Light minimal theme.'),\n\n('Booking System', 'booking-system', 'Service booking with calendar and time slots', 'tool', true, ARRAY['booking','calendar','scheduling'],\n'Build a booking system: service cards (name, duration, price, Select); calendar (available dates green, unavailable gray); time slot grid (morning/afternoon); booking form (name, email, phone, notes); confirmation with reference and calendar download; ADMIN dashboard with bookings table. Teal accent.'),\n\n('CRM Tool', 'crm', 'Customer relationship manager with pipeline', 'dashboard', false, ARRAY['crm','sales','contacts'],\n'Build a CRM: CONTACTS: sortable table (avatar+name, company, email, phone, status badge, last contact); add/edit modal; PIPELINE: kanban (Lead/Qualified/Proposal/Won/Lost, deal cards with amount); DASHBOARD: pipeline value, won this month, active deals, conversion rate cards; activity timeline. Dark, blue accent.'),\n\n('Invoice Generator', 'invoice-generator', 'Professional invoice creator with live preview', 'tool', false, ARRAY['invoice','billing','finance'],\n'Build an invoice generator: LEFT: from/to sections, auto invoice number, line items table (desc+qty+rate+amount auto-calc, Add Row), tax %, notes; RIGHT: live preview updating in real-time; Download PDF via window.print; INVOICES LIST: table with status Draft/Sent/Paid/Overdue badges. Light professional theme.'),\n\n('Portfolio Site', 'portfolio', 'Developer portfolio with animations', 'portfolio', false, ARRAY['portfolio','personal','developer'],\n'Build a developer portfolio: full-height hero with animated name reveal, role rotator, location, GitHub+LinkedIn buttons; skills grid with proficiency bars; projects grid with hover cards (tech chips, GitHub+Live links); experience timeline; contact form. Dark theme, gradient accent, smooth CSS animations.'),\n\n('Admin Panel', 'admin-tool', 'Internal back-office tool with data tables', 'dashboard', true, ARRAY['admin','internal','management'],\n'Build an internal admin panel: sidebar (Users/Products/Orders/Settings/Logs); USERS: searchable table (avatar, name, email, role badge, status, actions dropdown Edit/Suspend/Delete); add/edit modal; SETTINGS: tabs General/Emails/Features (toggle switches)/API Keys (masked with copy+regenerate); LOGS: table with timestamp, user, action badge, date filter. Dark professional theme.');\n\nsupabase db push"}, {"t": "Prompt 2 — Template Browser UI", "d": "Gallery page with filtering, preview modal, and one-click project creation.", "c": "FILE: src/app/(dashboard)/templates/page.tsx\nServer Component. Fetch all templates. Pass to TemplateGallery.\n\nFILE: src/components/templates/template-grid.tsx\n'use client'\nTOP BAR: Search input (real-time filter). Category pills: All | Dashboard | Marketing | E-commerce | Tool | Portfolio. Count: \"Showing 10 templates\".\nGRID (3 cols desktop, 2 tablet, 1 mobile): TemplateCard for each.\n\nFILE: src/components/templates/template-card.tsx\nGradient placeholder (category-based color if no thumbnail).\nFeatured badge top-left if is_featured. Name, category badge, description (2 lines truncated).\nUse Template button (accent, full width). Hover: scale(1.02) + shadow.\n\nTemplate Preview Modal (on card click, not button):\nshadcn Dialog. Large thumbnail. Name + category + description.\nWhat you get: bullet list. Tech stack tags. Use This Template CTA.\n\nUSE TEMPLATE FLOW:\n1. Button clicked -> small Dialog: \"Name your project\" (pre-filled). Start Building button.\n2. createProjectFromTemplate action: create project + redirect to /project/{id}.\n3. Editor auto-triggers generation with template.prompt_seed.\n\nFEATURED on dashboard home:\n\"Start from a template\" horizontal scroll row of 4 featured cards.\n\"Browse all templates\" link to /templates."}], "tips": ["Take real screenshots of generated templates for the thumbnail — converts far better than gradients"], "warn": []}, {"id": "p10", "n": "10", "color": "green", "title": "Billing and Stripe", "sub": "Flat subscription plans with no credit system, Stripe Checkout, webhook processing, plan enforcement, and billing portal.", "dur": "3-4 days", "diff": "hard", "pre": ["Stripe account with test keys in .env.local", "3 products in Stripe dashboard: Builder $19/mo, Pro $49/mo, Teams $99/mo", "Price IDs in .env.local", "Stripe CLI installed: stripe listen --forward-to localhost:3000/api/stripe/webhook"], "tech": ["Stripe SDK v14", "Stripe Webhooks", "Next.js Server Actions", "Supabase"], "del": ["src/config/plans.ts with full plan config and limits", "Pricing page with plan comparison and Stripe Checkout buttons", "Stripe Customer Portal for self-service management", "Webhook handler for all subscription lifecycle events", "Plan enforcement on generation and deployment", "Upgrade modal triggered when users hit limits", "Billing settings page with plan and invoice history"], "steps": [{"n": "01", "t": "Build plan config and checkout", "d": "Paste Prompt 1. Creates plans config, pricing page, and Stripe checkout API."}, {"n": "02", "t": "Build the webhook handler", "d": "Paste Prompt 2. Handles all Stripe subscription events."}, {"n": "03", "t": "Add enforcement and billing page", "d": "Paste Prompt 3. Enforces limits and builds billing settings page."}, {"n": "04", "t": "Test with Stripe CLI", "d": "Run: stripe trigger checkout.session.completed and verify subscriptions table updates."}], "prompts": [{"t": "Prompt 1 — Plan Config and Stripe Checkout", "d": "Plan configuration, pricing page, and Stripe checkout session API.", "c": "FILE: src/config/plans.ts\nexport const PLANS = {\n  free: {\n    name: 'Free', price: 0, stripePriceId: null,\n    limits: { projects: 5, generationsPerMonth: 10, deployments: 3, teamMembers: 0, customDomain: false, githubSync: false },\n    features: ['5 projects', '10 AI generations/month', '3 total deployments', 'Subdomain hosting', 'Community templates'] },\n  builder: {\n    name: 'Builder', price: 19, stripePriceId: process.env.STRIPE_BUILDER_PRICE_ID,\n    limits: { projects: -1, generationsPerMonth: -1, deployments: -1, teamMembers: 0, customDomain: true, githubSync: true },\n    features: ['Unlimited projects', 'Unlimited AI generations', 'Unlimited deployments', 'Custom domain', 'GitHub sync', 'Version history', 'Priority support'],\n    recommended: true },\n  pro: {\n    name: 'Pro', price: 49, stripePriceId: process.env.STRIPE_PRO_PRICE_ID,\n    limits: { projects: -1, generationsPerMonth: -1, deployments: -1, teamMembers: 3, customDomain: true, githubSync: true },\n    features: ['Everything in Builder', 'Team workspace (3 seats)', 'Analytics dashboard', 'API integrations', 'Stripe integration'] },\n  teams: {\n    name: 'Teams', price: 99, stripePriceId: process.env.STRIPE_TEAMS_PRICE_ID,\n    limits: { projects: -1, generationsPerMonth: -1, deployments: -1, teamMembers: 10, customDomain: true, githubSync: true },\n    features: ['Up to 10 seats', 'Role-based permissions', 'Shared components', 'Audit logs', 'Priority generation queue'] }\n} as const\n\nFILE: src/app/api/stripe/checkout/route.ts (POST)\nBody: { plan: 'builder' | 'pro' | 'teams' }\n1. Auth check + get user.\n2. Get or create Stripe customer (check subscriptions for existing stripe_customer_id).\n   If none: stripe.customers.create({ email: user.email, metadata: { userId: user.id } }).\n3. Create Checkout Session: mode 'subscription', line_items from PLANS[plan].stripePriceId,\n   success_url APP_URL + '/settings/billing?success=true', cancel_url APP_URL + '/pricing',\n   customer stripeCustomerId, metadata { userId, plan }.\n4. Return { url: session.url }.\n\nFILE: src/app/api/stripe/portal/route.ts (POST)\n1. Auth check. 2. Get stripe_customer_id. 3. stripe.billingPortal.sessions.create. 4. Return { url }.\n\nFILE: src/app/(marketing)/pricing/page.tsx\nHeadline: \"Honest Pricing. No Credit Burns.\"\nSub: \"One flat monthly price. Unlimited AI messages. No surprise invoices. Ever.\"\nMonthly/Annual toggle (annual 20% off). 4 pricing cards. Feature comparison table. FAQ section."}, {"t": "Prompt 2 — Stripe Webhook Handler", "d": "Processes all Stripe subscription lifecycle events and updates the database.", "c": "FILE: src/app/api/stripe/webhook/route.ts (POST)\nCRITICAL: Add to middleware bypass list. Use raw body text for signature verification.\n\nimport Stripe from 'stripe'\nimport { createClient } from '@supabase/supabase-js'\nconst stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)\n\nexport async function POST(req: Request) {\n  const body = await req.text()\n  const sig = req.headers.get('stripe-signature')!\n  let event: Stripe.Event\n  try { event = stripe.webhooks.constructEvent(body, sig, process.env.STRIPE_WEBHOOK_SECRET!) }\n  catch { return new Response('Webhook signature invalid', { status: 400 }) }\n\n  // Use service role client to bypass RLS\n  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)\n\n  switch (event.type) {\n    case 'checkout.session.completed': {\n      const session = event.data.object as Stripe.Checkout.Session\n      if (session.metadata?.userId && session.metadata?.plan) {\n        await supabase.from('subscriptions').update({\n          plan: session.metadata.plan, status: 'active',\n          stripe_customer_id: session.customer as string,\n          stripe_subscription_id: session.subscription as string\n        }).eq('user_id', session.metadata.userId) }\n      break }\n    case 'customer.subscription.updated': {\n      const sub = event.data.object as Stripe.Subscription\n      const { data } = await supabase.from('subscriptions').select('user_id').eq('stripe_customer_id', sub.customer as string).single()\n      if (data) await supabase.from('subscriptions').update({\n        status: sub.status,\n        current_period_end: new Date(sub.current_period_end * 1000).toISOString(),\n        cancel_at_period_end: sub.cancel_at_period_end }).eq('user_id', data.user_id)\n      break }\n    case 'customer.subscription.deleted': {\n      const sub = event.data.object as Stripe.Subscription\n      const { data } = await supabase.from('subscriptions').select('user_id').eq('stripe_customer_id', sub.customer as string).single()\n      if (data) await supabase.from('subscriptions').update({ plan: 'free', status: 'canceled' }).eq('user_id', data.user_id)\n      break }\n  }\n  return new Response('OK', { status: 200 })\n}"}, {"t": "Prompt 3 — Plan Enforcement and Billing Page", "d": "Usage limit checks throughout the app and the billing settings page.", "c": "FILE: src/lib/stripe/plans.ts\nexport async function canGenerate(userId: string): Promise<{ allowed: boolean; reason?: string }>\n  Get plan from subscriptions. If free: count generations this month. Return { allowed: count < 10 }.\n  If builder/pro/teams: return { allowed: true }.\n\nexport async function canDeploy(userId: string, projectId: string): Promise<{ allowed: boolean; reason?: string }>\n  If free: count total deployments for this project. Return { allowed: count < 3 }.\n  If paid: return { allowed: true }.\n\nAdd enforcement:\n  /api/ai/stream: call canGenerate(), return 402 with { error: 'limit_reached' } if not allowed.\n  /api/deploy: call canDeploy(), return 402 if not allowed.\n\nFILE: src/components/billing/upgrade-modal.tsx\nDialog shown when API returns 402. Show limit message. Show Builder plan card.\n\"Upgrade to Builder - $19/mo\" button -> POST /api/stripe/checkout { plan: 'builder' }.\n\"Maybe later\" dismiss.\n\nFILE: src/app/(dashboard)/settings/billing/page.tsx\nCurrent plan card: name, price/mo, renewal date, status badge.\nUsage for free: \"3/10 generations this month\" progress bar.\n\"Manage Billing\" button -> POST /api/stripe/portal.\nInvoices table: date, amount, status, download PDF link.\nUpgrade section for free users: shows Builder card with upgrade button."}], "tips": ["Test ALL webhook events with Stripe CLI: stripe trigger customer.subscription.updated", "Use idempotency keys on Stripe API calls to prevent double-charges"], "warn": ["NEVER use the webhook route in auth middleware — Stripe calls it with no session", "NEVER expose STRIPE_SECRET_KEY to the client"]}, {"id": "p11", "n": "11", "color": "red", "title": "Security Scanner", "sub": "Automated pre-deploy audit with 10 checks. Blocks deploy on critical issues. AI-powered auto-fix.", "dur": "2-3 days", "diff": "medium", "pre": ["Phase 08 complete — deploy pipeline working", "project_files table populated by generations"], "tech": ["Static analysis", "Regex pattern matching", "Anthropic API", "Supabase"], "del": ["10 automated security checks on every scan", "Security score 0-100 as badge in editor top bar", "Blocks deployment when score below 60 or any CRITICAL issue", "Security report modal with per-issue details", "AI Fix with AI button that patches code automatically"], "steps": [{"n": "01", "t": "Build the scanner engine", "d": "Paste Prompt 1. Creates all 10 checks and the scanner API route."}, {"n": "02", "t": "Build the security report UI", "d": "Paste Prompt 2. Creates the modal with issue list and AI auto-fix."}], "prompts": [{"t": "Prompt 1 — Security Scanner Engine", "d": "10 security checks and the full scanner API route.", "c": "FILE: src/app/api/security/scan/route.ts (POST)\nBody: { projectId: string }\nFetch all project_files for this project. Run these 10 checks:\n\nCHECK 1: exposed_api_keys — CRITICAL (-30)\n  Patterns: /sk-[a-zA-Z0-9]{48,}/g OpenAI, /AKIA[0-9A-Z]{16}/g AWS,\n  /gh[pousr]_[A-Za-z0-9_]{36,}/g GitHub, /sk_live_[0-9a-zA-Z]{24}/g Stripe live,\n  /AIza[0-9A-Za-z_-]{35}/g Google.\n\nCHECK 2: hardcoded_passwords — HIGH (-15)\n  Pattern: /password\\s*[:=]\\s*['\"][^'\"]{4,}['\"]/gi — exclude *.test.ts files.\n\nCHECK 3: open_api_routes — HIGH (-15)\n  In src/app/api/** files: POST/PUT/DELETE routes with no auth.uid() or getUser check.\n\nCHECK 4: dangerous_html — HIGH (-15)\n  Pattern: /dangerouslySetInnerHTML/g — flag any usage as potential XSS.\n\nCHECK 5: missing_rls — MEDIUM (-5)\n  Project has Supabase queries but no RLS mention in any migration file.\n\nCHECK 6: cors_wildcard — MEDIUM (-5)\n  Pattern: /Access-Control-Allow-Origin.*\\*/\n\nCHECK 7: console_secrets — MEDIUM (-5)\n  Pattern: /console\\.(log|error)\\s*\\(.*?(key|secret|token|password)/gi\n\nCHECK 8: http_urls — LOW (-2)\n  Pattern: /fetch\\s*\\(\\s*['\"]http:\\/\\//g (not https)\n\nCHECK 9: todo_security — LOW (-2)\n  Pattern: /\\/\\/\\s*(TODO|FIXME).*?(auth|security|permission)/gi\n\nCHECK 10: missing_input_validation — MEDIUM (-5)\n  API routes that read from req.json() with no zod parse.\n\nScore: start 100, subtract per severity, minimum 0.\ncanDeploy: score >= 60 AND no CRITICAL issues.\nReturn: { score, canDeploy, issues: Array<{ id, name, severity, file, description, recommendation, snippet? }>, passed: string[] }\n\nAuto-run this scan (non-blocking) after every successful generation."}, {"t": "Prompt 2 — Security Report Modal and AI Auto-Fix", "d": "The security report UI with score gauge, issue list, and AI-powered fix.", "c": "FILE: src/components/editor/security-report.tsx\n'use client'\nshadcn Dialog. Triggered by Deploy button (when canDeploy false) or security score badge.\n\nHEADER: \"Security Report\". Score gauge color-coded: Red 0-59 / Amber 60-79 / Green 80-100.\nCRITICAL BANNER if any: red alert \"Deployment blocked. Fix all CRITICAL issues before deploying.\"\n\nISSUES LIST:\nEach issue card: severity badge (CRITICAL/HIGH/MEDIUM/LOW colored) | name + file path + line |\ndescription | code snippet (monospace, max 3 lines) | recommendation | Fix with AI button | Ignore button.\n\nPASSED CHECKS: collapsible green checkmark list.\n\nFOOTER: Cancel | Fix All with AI (if <=5 issues) |\nDeploy Anyway (only if no CRITICAL + all issues ignored or fixed).\n\nAI FIX: POST /api/ai/security-fix\nBody: { projectId, filePath, issueId, description, recommendation }\nFetch file content. Call Claude:\n  system: \"You are a security expert. Fix ONLY this specific vulnerability. Minimal change. Return complete file content only. No explanation.\"\n  user: file path + issue description + recommendation + file content.\nUpdate project_files in DB. Re-run scan. Return updated report.\nAfter fix: update issue card to show Fixed state."}], "tips": ["This is your strongest marketing differentiator — feature it prominently on the landing page"], "warn": ["Pattern scanners have false positives — give users a clear way to mark and document them"]}, {"id": "p12", "n": "12", "color": "teal", "title": "Teams and Collaboration", "sub": "Team workspaces, email invitations via Resend, role-based permissions, and shared project libraries.", "dur": "3-4 days", "diff": "medium", "pre": ["Phase 10 complete — billing working", "teams, team_members, team_invites tables deployed", "RESEND_API_KEY in .env.local"], "tech": ["Resend (email)", "Supabase Realtime", "Next.js Server Actions", "shadcn/ui"], "del": ["Team creation and settings page with 3 tabs", "Email invitation flow with Resend branded HTML email", "Accept/decline invitation page at /invite/[token]", "Role-based access: Owner, Admin, Member, Viewer", "Workspace switcher in dashboard sidebar", "Team billing with one subscription covering all seats"], "steps": [{"n": "01", "t": "Build team settings and member management", "d": "Paste Prompt 1. Creates team workspace creation, settings, and member management."}, {"n": "02", "t": "Build email invite flow", "d": "Paste Prompt 2. Creates Resend email template and the accept/decline page."}], "prompts": [{"t": "Prompt 1 — Team Settings and Member Management", "d": "Team workspace creation, settings page, member management, and workspace switcher.", "c": "FILE: src/app/(dashboard)/settings/team/page.tsx\nCheck plan (redirect to billing if free/builder).\n\nNO TEAM: Card \"Create Your Team\". Name + slug inputs. Create Team button -> createTeam action:\n  INSERT teams (name, slug, owner_id). INSERT team_members (team_id, user_id, role: 'owner').\n\nHAS TEAM — 3 tabs:\nTAB Members: table Avatar|Name|Email|Role dropdown|Remove. Seat count \"2/10 used\".\n  Invite: email + Role select + Send Invite button -> inviteMember action -> creates invite + sends email.\n  Pending invites: email | role | \"Sent X days ago\" | Revoke.\n\nTAB Projects: grid of team projects. Add existing project button. Create new team project.\n\nTAB Settings: team name (auto-saves), avatar upload. Leave Team (non-owners). Delete Team (owner) -> AlertDialog \"Type team name to confirm\".\n\nWORKSPACE SWITCHER in sidebar top:\nDropdown: \"Personal\" | \"Team: {teamName}\". Switching context changes which projects show.\n\nsrc/actions/team.ts:\n  createTeam(name, slug), inviteMember(teamId, email, role), removeMember(teamId, userId),\n  updateMemberRole(teamId, userId, role), leaveTeam(teamId), deleteTeam(teamId)."}, {"t": "Prompt 2 — Email Invites and Accept Flow", "d": "Resend email template and the /invite/[token] accept/decline page.", "c": "TASK 1: src/lib/email/templates/invite.ts\nExport buildInviteEmail({ inviterName, teamName, role, acceptUrl }): string\nReturns HTML: LAB 101 logo (text, bold, green), heading \"{inviterName} invited you to join {teamName}\",\nbody \"You've been invited as a {role}\", large green CTA button \"Accept Invitation\" -> acceptUrl,\nsmall \"Decline\" link, footer with LAB 101 info.\n\nTASK 2: Update inviteMember action:\nAfter inserting team_invite:\n  const acceptUrl = APP_URL + '/invite/' + invite.token\n  await resend.emails.send({\n    from: 'LAB 101 <invites@lab101.dev>', to: email,\n    subject: inviterName + ' invited you to join ' + teamName + ' on LAB 101',\n    html: buildInviteEmail({ inviterName, teamName, role, acceptUrl }) })\n\nTASK 3: src/app/(auth)/invite/[token]/page.tsx\nFetch invite by token. Check expiry.\n\nNOT LOGGED IN: Show invite card (team name, inviter, role).\n\"Create account to accept\" -> /signup?invite={token}. \"Sign in to accept\" -> /login?invite={token}.\n\nLOGGED IN: Check invite.email matches session user. If mismatch: show error.\nIf match: \"Join {teamName} as {role}?\" Accept (green) | Decline (ghost).\n\nacceptInvite action:\n  Verify token valid and not expired.\n  INSERT team_members { team_id, user_id: auth.uid(), role }. UPDATE team_invites SET accepted_at = NOW().\n  redirect('/dashboard?team_joined=true').\n\ndeclineInvite action:\n  Mark invite used. redirect with toast \"Invitation declined\"."}], "tips": ["Send a welcome email to the new member when they accept — good onboarding touch"], "warn": ["Always verify invite.email matches the logged-in user — never let someone accept an invite sent to a different address"]}, {"id": "p13", "n": "13", "color": "blue", "title": "Landing Page and SEO", "sub": "High-converting marketing homepage, full SEO metadata, showcase gallery, sitemap, and OG images.", "dur": "2-3 days", "diff": "low", "pre": ["Phase 10 complete — pricing page exists", "Core product working enough to demo", "Domain purchased or planned"], "tech": ["Next.js Metadata API", "next/og (ImageResponse)", "JSON-LD structured data", "Tailwind CSS"], "del": ["Full marketing homepage with 9 sections", "SEO metadata on all public pages", "Showcase gallery of public projects", "sitemap.xml auto-generated", "robots.txt blocking dashboard and API", "Dynamic OG image at /opengraph-image"], "steps": [{"n": "01", "t": "Build the full landing page", "d": "Paste Prompt 1. Creates all 9 homepage sections as separate components."}, {"n": "02", "t": "Set up SEO, sitemap, and OG images", "d": "Paste Prompt 2. Adds all metadata, sitemap, robots.txt, and OG image."}], "prompts": [{"t": "Prompt 1 — Complete Landing Page", "d": "All 9 landing page sections as separate components.", "c": "FILE: src/app/(marketing)/page.tsx\nImport and render in order:\n\n1. src/components/marketing/hero.tsx\nAnimated pill badge: green pulse + \"X apps built this week\".\nHEADLINE: \"Build Real Apps With AI.\" (Syne 56px, weight 800).\nSUBHEADLINE: \"No credit burns. No production ceilings. Flat pricing.\"\nCTAs: Start building free (large accent) + See it in 60 seconds (ghost).\nSocial proof: \"1,200+ builders\" + 5 avatar stack + 5-star rating.\nHero visual: CSS-animated terminal card with typing animation.\n\n2. src/components/marketing/problem.tsx\n\"Tired of paying for AI's mistakes?\"\n3 pain point cards: Credit burns | 65% done 100% your problem | Lock-in anxiety.\n\n3. src/components/marketing/solution.tsx\n\"LAB 101 is different.\" 3 columns: Flat pricing | Production output | Own your code.\n\n4. src/components/marketing/how-it-works.tsx\n3 numbered steps with connecting line: Describe | Watch it build | Deploy.\n\n5. src/components/marketing/features.tsx\n6 feature cards 2-col: AI Generation | Visual Editor | Security Scanner | GitHub Sync | Deploy | Teams.\n\n6. src/components/marketing/showcase-preview.tsx\n\"Real apps built with LAB 101\" — 6 gradient project cards.\n\n7. src/components/marketing/pricing-preview.tsx\n3 condensed plan cards, link to /pricing.\n\n8. src/components/marketing/cta.tsx\n\"Start building your app today.\" email input + Sign Up + \"No credit card required\".\n\n9. src/components/marketing/footer.tsx\n4-col: Product | Company | Legal | Social.\nBottom: Copyright LAB 101 2026 | \"Built by Muhammad Basam\" linked to mbasamportfolio.site."}, {"t": "Prompt 2 — SEO, Sitemap, and OG Images", "d": "Full SEO setup with metadata, sitemap.xml, robots.txt, and OG image generator.", "c": "TASK 1: Update src/app/layout.tsx metadata:\nexport const metadata: Metadata = {\n  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL!),\n  title: { default: 'LAB 101 — AI App Builder with Flat Pricing', template: '%s | LAB 101' },\n  description: 'Build production-ready web apps with AI. No credit burns. Flat monthly pricing. Deploy in minutes.',\n  keywords: ['AI app builder', 'no-code', 'vibe coding', 'Lovable alternative'],\n  openGraph: { type: 'website', siteName: 'LAB 101', images: [{ url: '/og.png', width: 1200, height: 630 }] },\n  twitter: { card: 'summary_large_image', creator: '@lab101dev' },\n  robots: { index: true, follow: true } }\n\nTASK 2: src/app/sitemap.ts\nFetch all public projects and templates from Supabase.\nReturn array including: / | /pricing | /showcase | /templates | each public project | each template.\n\nTASK 3: src/app/robots.ts\nAllow / but disallow /dashboard, /project, /settings, /api.\nInclude sitemap URL.\n\nTASK 4: src/app/opengraph-image.tsx\nimport { ImageResponse } from 'next/og'\nexport const runtime = 'edge'; export const size = { width: 1200, height: 630 }\nDark #09090B background. \"LAB 101\" large bold text. Tagline. Green bottom bar.\n\nTASK 5: Add page-level metadata to /pricing, /showcase, /templates with unique titles and descriptions."}], "tips": ["Write real copy — not placeholders. The landing page is your top salesperson and earns the first 100 users."], "warn": []}, {"id": "p14", "n": "14", "color": "amber", "title": "Performance and Production Hardening", "sub": "Sentry error tracking, Upstash rate limiting, Next.js caching, bundle optimization, and loading states.", "dur": "2-3 days", "diff": "medium", "pre": ["All previous phases complete", "Sentry account at sentry.io", "Upstash account with Redis URL and token in .env.local"], "tech": ["Sentry", "@upstash/ratelimit", "@upstash/redis", "Next.js Cache", "Vercel Analytics"], "del": ["Sentry tracking errors with source maps and user context", "Rate limiting on /api/ai/stream, /api/deploy, and signIn", "Next.js caching with appropriate TTLs per data type", "Suspense boundaries with skeleton loaders on major sections", "Error boundaries for editor, preview, dashboard", "loading.tsx files for all dashboard routes"], "steps": [{"n": "01", "t": "Set up Sentry", "d": "Paste Prompt 1. Configures Sentry with source maps and user identification."}, {"n": "02", "t": "Add rate limiting, caching, and loading states", "d": "Paste Prompt 2. Adds Upstash limiting, caching strategy, and skeletons."}], "prompts": [{"t": "Prompt 1 — Sentry Error Tracking", "d": "Sentry setup with source maps, user context, and error boundaries.", "c": "Run wizard: npx @sentry/wizard@latest -i nextjs\n\nsentry.client.config.ts:\nimport * as Sentry from '@sentry/nextjs'\nSentry.init({ dsn: process.env.NEXT_PUBLIC_SENTRY_DSN, tracesSampleRate: 0.1,\n  replaysOnErrorSampleRate: 1.0, replaysSessionSampleRate: 0.05,\n  integrations: [Sentry.replayIntegration()] })\n\nsentry.server.config.ts:\nSentry.init({ dsn: process.env.NEXT_PUBLIC_SENTRY_DSN, tracesSampleRate: 0.05 })\n\nIn src/app/(dashboard)/layout.tsx after fetching user:\nimport * as Sentry from '@sentry/nextjs'\nSentry.setUser({ id: user.id, email: user.email })\n\nCreate src/components/shared/error-boundary.tsx:\nClass-based React ErrorBoundary. Props: children, fallback: ReactNode.\nCatches errors, reports to Sentry via Sentry.captureException, renders fallback.\nWrap: EditorShell, PreviewPane, CodeView, ProjectsGrid each with their own error boundaries."}, {"t": "Prompt 2 — Rate Limiting, Caching, and Loading States", "d": "Upstash rate limiting, Next.js caching strategy, and skeleton loading files.", "c": "TASK 1: Create src/lib/rate-limit.ts\nimport { Ratelimit } from '@upstash/ratelimit'\nimport { Redis } from '@upstash/redis'\nconst redis = new Redis({ url: process.env.UPSTASH_REDIS_REST_URL!, token: process.env.UPSTASH_REDIS_REST_TOKEN! })\nexport const genLimiter = new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(15, '1 m'), prefix: 'lab101_gen' })\nexport const deployLimiter = new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(3, '1 m'), prefix: 'lab101_deploy' })\nexport const authLimiter = new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(5, '1 m'), prefix: 'lab101_auth' })\n\nUsage pattern:\nconst { success } = await genLimiter.limit(userId)\nif (!success) return new Response(null, { status: 429, headers: { 'Retry-After': '60' } })\n\nAdd genLimiter to /api/ai/stream. Add deployLimiter to /api/deploy. Add authLimiter to signIn action.\n\nTASK 2: Caching strategy for Server Components:\nTemplates: { next: { revalidate: 3600 } }   — 1 hour\nUser profile: { next: { revalidate: 60 } }  — 1 minute\nSubscription: { next: { revalidate: 300 } } — 5 minutes\nProjects: { cache: 'no-store' }             — always fresh\nProject files: { cache: 'no-store' }        — always fresh\n\nTASK 3: Create skeleton loading files:\nsrc/app/(dashboard)/dashboard/loading.tsx: skeleton grid of 6 project card outlines (gray animate-pulse). Skeleton stats bar.\nsrc/app/(dashboard)/project/[id]/loading.tsx: editor shell skeleton (left panel + center + right panel outlines).\nsrc/app/(marketing)/loading.tsx: centered LAB 101 logo with pulse animation.\n\nAlso create loading.tsx for: /settings, /templates, /project/[id]/versions, /project/[id]/analytics, /project/[id]/deploy."}], "tips": ["Set a Sentry alert for error rate above 5% in any 5-minute window — know before users do"], "warn": ["Upstash free tier: 10,000 requests/day — enough for dev but check before launch"]}, {"id": "p15", "n": "15", "color": "coral", "title": "Visual Editor", "sub": "Click any element in the preview iframe to edit text, colors, font size, and spacing without writing a prompt.", "dur": "3-4 days", "diff": "hard", "pre": ["Phase 05 complete — preview iframe rendering generated apps", "postMessage API working between parent and iframe"], "tech": ["iframe postMessage API", "CSS custom properties", "Anthropic API (code patching)"], "del": ["Visual mode toggle in preview toolbar", "Hover highlight and click-to-select on any element", "Floating edit toolbar: content, style, layout tabs", "Optimistic preview update before code sync", "AI code sync patches source file with minimal change"], "steps": [{"n": "01", "t": "Build the inspector and message bridge", "d": "Paste Prompt 1. Creates the iframe injection script and selection overlay."}, {"n": "02", "t": "Build edit toolbar and code sync", "d": "Paste Prompt 2. Creates the floating editor and AI patching API."}], "prompts": [{"t": "Prompt 1 — Visual Inspector and Selection", "d": "The iframe inspector script and parent-side element selection overlay.", "c": "FILE: src/components/visual-editor/element-overlay.tsx\n'use client'\n\nDefine INSPECTOR_SCRIPT as a plain string constant (NOT a template literal that references variables).\nThis string gets injected into the iframe. Content:\n\n\"(() => {\n  if (window.__lab101) return; window.__lab101 = true;\n  const hl = document.createElement('div');\n  hl.style.cssText = 'position:fixed;pointer-events:none;border:2px solid #00D97E;background:rgba(0,217,126,0.06);z-index:9999;border-radius:3px;transition:all 0.1s;display:none';\n  document.body.appendChild(hl);\n  document.addEventListener('mouseover', e => {\n    const r = e.target.getBoundingClientRect();\n    Object.assign(hl.style, { display:'block', top:r.top+'px', left:r.left+'px', width:r.width+'px', height:r.height+'px' }); });\n  document.addEventListener('click', e => {\n    e.preventDefault(); e.stopPropagation();\n    const el = e.target; const r = el.getBoundingClientRect(); const cs = window.getComputedStyle(el);\n    window.parent.postMessage({ type: 'lab101-selected', tagName: el.tagName,\n      textContent: el.textContent?.slice(0,200),\n      boundingRect: { top: r.top, left: r.left, width: r.width, height: r.height },\n      styles: { color: cs.color, backgroundColor: cs.backgroundColor, fontSize: cs.fontSize, fontWeight: cs.fontWeight },\n      selector: el.id ? '#'+el.id : el.tagName.toLowerCase() }, '*'); });\n  document.addEventListener('keydown', e => {\n    if (e.key === 'Escape') window.parent.postMessage({ type: 'lab101-exit' }, '*'); });\n})()\"\n\nPARENT COMPONENT:\nListen for window message events:\n  type: 'lab101-selected' -> setSelectedElement(e.data), show ElementEditToolbar positioned at boundingRect.\n  type: 'lab101-exit' -> setVisualMode(false).\n\nVisual mode toggle button in preview toolbar (paintbrush icon, amber color).\nWhen active: inject INSPECTOR_SCRIPT into iframe. Show toast \"Click any element to edit it\"."}, {"t": "Prompt 2 — Edit Toolbar and AI Code Sync", "d": "The floating element editor and AI-powered source code patching.", "c": "FILE: src/components/visual-editor/edit-toolbar.tsx\n'use client'\nProps: selectedElement, onApply(change), onClose.\nPosition: fixed, calculated from selectedElement.boundingRect (with boundary detection).\n\nTABS: Content | Style | Layout\n\nContent tab (show if textContent not empty):\n  Textarea pre-filled with textContent. Apply button.\n\nStyle tab:\n  Background color: color input + hex text. Text color: color input + hex.\n  Font size: range slider 10-72px. Font weight: select 400/500/600/700.\n  Border radius: range slider 0-24px.\n\nLayout tab:\n  Padding: 4 number inputs (T/R/B/L) with linked toggle. Margin: 4 inputs.\n  Display: select block/flex/grid/hidden.\n\n\"Apply with AI\" button -> sends change to /api/ai/visual-edit.\n\nFILE: src/app/api/ai/visual-edit/route.ts (POST)\nBody: { projectId, filePath, selector, property, oldValue, newValue }\n1. Auth + ownership check.\n2. Fetch file content from project_files.\n3. Call createCompletion:\n   system: \"You are editing a React TypeScript Tailwind file. Apply ONLY this single visual change. Use Tailwind classes where possible. Return the complete modified file content only. No explanation.\"\n   user: \"File: \" + filePath + \" | Selector: \" + selector + \" | Change: set \" + property + \" to \" + newValue + \" | File content: \" + fileContent\n4. Update project_files with new content.\n5. Create project_version labeled \"Visual: \" + property + \" change\".\n6. Return { success: true }."}], "tips": ["Show 'Applied — syncing code...' toast while AI patches the file so users know it worked"], "warn": ["This is the most complex feature — if behind schedule, ship without it and add in v2"]}, {"id": "p16", "n": "16", "color": "purple", "title": "Analytics Dashboard", "sub": "Per-project analytics with traffic charts, visitor breakdown, and Vercel Analytics API integration.", "dur": "1-2 days", "diff": "medium", "pre": ["Phase 08 complete — apps deployed to Vercel", "VERCEL_API_TOKEN has analytics:read permission", "recharts installed from Phase 00", "Analytics gated: Pro and Teams plan only"], "tech": ["Vercel Analytics API", "Recharts", "Next.js Server Components"], "del": ["Analytics page per project with 7/30/90 day toggle", "Traffic line chart (page views + unique visitors)", "Top pages horizontal bar chart", "Device breakdown donut chart", "Traffic sources pie chart", "Gated behind Pro/Teams with upgrade prompt"], "steps": [{"n": "01", "t": "Build the analytics page", "d": "Paste Prompt 1. Creates the full analytics dashboard with all charts."}], "prompts": [{"t": "Prompt 1 — Project Analytics Page", "d": "Full analytics dashboard with Recharts charts and Vercel Analytics API.", "c": "FILE: src/app/(dashboard)/project/[id]/analytics/page.tsx\nServer Component. Check plan — if free or builder: show upgrade prompt card.\n\nFetch from Vercel Analytics API:\nGET https://api.vercel.com/v1/insights/views?projectId={vercelProjectId}&from={from}&to={to}\nHeaders: Authorization: Bearer VERCEL_API_TOKEN\n\nPass data to AnalyticsView client component.\n\nFILE: src/components/dashboard/analytics-view.tsx\n'use client'\n\nTIME RANGE TABS: 7D | 30D | 90D (re-fetches data on change).\n\nTOP STATS ROW (4 cards):\nPage Views | Unique Visitors | Avg Session Duration | Bounce Rate\nEach with trend vs previous period (up/down arrow + percentage).\n\nCHART 1: Traffic Over Time (ResponsiveContainer + LineChart, full width).\nTwo lines: Page Views (#00D97E) + Unique Visitors (#4A9EFF).\nX-axis dates, Y-axis count, custom tooltip.\n\nCHART 2: Top Pages (BarChart horizontal, left 50%).\nTop 10 pages by views, horizontal bars, page path labels.\n\nCHART 3: Device Breakdown (PieChart donut, right 50%).\nDesktop / Mobile / Tablet with legend.\n\nCHART 4: Traffic Sources (PieChart, left 50%).\nDirect / Organic / Referral / Social.\n\nExport CSV button: format as CSV string, trigger download via Blob URL.\nShow \"Analytics available after first deployment\" empty state for undeployed projects."}], "tips": ["Show 'Analytics available after first deployment' state for projects not yet deployed"], "warn": ["Vercel Analytics data can be delayed up to 24 hours — add a note in the UI"]}, {"id": "p17", "n": "17", "color": "green", "title": "Production Launch", "sub": "Final pre-launch audit, production environment setup, Stripe live keys, custom domain, and launch sequence.", "dur": "3-5 days", "diff": "medium", "pre": ["ALL 16 phases complete and tested locally", "Domain purchased — lab101.dev recommended", "Stripe production keys ready", "Production Supabase project created (separate from dev)", "GitHub OAuth app production callback URL updated", "Google OAuth production redirect URI added"], "tech": ["Vercel", "Supabase Production", "Stripe Live", "Cloudflare DNS", "Sentry"], "del": ["Production Vercel deployment with custom domain and SSL", "Production Supabase with all 5 migrations applied", "All env vars in Vercel dashboard", "Stripe live webhooks pointing to production URL", "Product Hunt submission ready", "Twitter thread drafted", "Sentry monitoring alerts configured"], "steps": [{"n": "01", "t": "Apply migrations to production Supabase", "d": "Create a NEW Supabase project. Run: supabase link --project-ref PROD_REF then: supabase db push to apply all migrations."}, {"n": "02", "t": "Configure Vercel production", "d": "Push to main branch. Connect to Vercel. Set ALL env vars from .env.local.example. Connect custom domain."}, {"n": "03", "t": "Run the 30-point pre-launch audit", "d": "Paste Prompt 1 into Claude Code — it audits the entire codebase against 30 checks."}, {"n": "04", "t": "Configure Stripe live mode", "d": "Switch to live Stripe keys in Vercel. Create production webhook pointing to https://lab101.dev/api/stripe/webhook. Create live products and prices."}, {"n": "05", "t": "Prepare launch content", "d": "Paste Prompt 2 — generates all launch day content."}, {"n": "06", "t": "Launch", "d": "Tuesday morning: submit Product Hunt, post tweet thread, share in r/SideProject and r/webdev. Monitor Sentry for first 24 hours. Respond to every comment."}], "prompts": [{"t": "Prompt 1 — Pre-Launch 30-Point Audit", "d": "Full production readiness check. Audits the entire codebase against 30 items.", "c": "You are conducting a pre-launch production audit for LAB 101.\nReview the entire codebase and report PASS or FAIL with explanation for each item:\n\nSECURITY (10 checks):\n1. No API keys or secrets hardcoded in any source file\n2. All API route handlers verify authentication before processing\n3. Stripe webhook verifies Stripe-Signature header with stripe.webhooks.constructEvent\n4. All Supabase mutations use RLS-protected queries (not service role for user data)\n5. Rate limiting active on /api/ai/stream, /api/deploy, and signIn action\n6. No NEXT_PUBLIC_ env vars contain secrets\n7. Content-Security-Policy header in next.config.ts headers()\n8. User file uploads validate MIME type and size before storing\n9. SUPABASE_SERVICE_ROLE_KEY used ONLY in server-side code\n10. GitHub access tokens not logged to console or localStorage\n\nFUNCTIONALITY (10 checks):\n11. Signup -> email confirmation -> login -> dashboard flow works end-to-end\n12. GitHub OAuth works with production callback URL\n13. Create project from template completes in under 90 seconds\n14. Deploy to Vercel creates a real production URL for a generated app\n15. Stripe Checkout creates real subscription and updates subscriptions table\n16. Stripe webhook correctly updates plan on subscription changes\n17. Free plan limits enforced: 10 generations/month, 3 total deployments\n18. Team invitation email arrives with working accept link\n19. Version restore rolls back all project_files to selected version\n20. Security scanner blocks deployment when CRITICAL issues exist\n\nPERFORMANCE (5 checks):\n21. Lighthouse score above 80 on landing page (mobile)\n22. Time to First Byte under 1 second on dashboard page\n23. All images use next/image with explicit width and height\n24. No client JS bundle exceeds 250KB gzipped (check Next.js build output)\n25. No console errors or warnings on any page in devtools\n\nSEO AND MONITORING (5 checks):\n26. All public pages have unique title tags and meta descriptions\n27. /sitemap.xml accessible and includes all public pages\n28. /robots.txt accessible and correctly blocks dashboard/project/settings/api\n29. OG image renders correctly when URL shared on Twitter or Slack\n30. Sentry receiving events (verify in Sentry dashboard after test error)\n\nFor each FAIL: provide the exact file to change and specific fix needed."}, {"t": "Prompt 2 — Launch Day Content", "d": "Product Hunt copy, Twitter thread, Reddit posts, and first-week plan.", "c": "Write all launch day content for LAB 101.\nBe specific, authentic, founder-voiced. No buzzwords. No hype.\n\n1. PRODUCT HUNT SUBMISSION:\nTagline (max 60 chars): focus on \"flat pricing\" and \"no credit burns\".\nDescription (max 260 chars): core value prop vs Lovable/Bolt with specifics.\nFirst comment (max 800 chars): authentic founder story, the specific problem, what makes it different, invitation to try it.\n\n2. TWITTER LAUNCH THREAD (7 tweets):\nTweet 1: Specific hook — a concrete moment with AI builder credit burns.\nTweet 2: The problem quantified — credit costs, production gap.\nTweet 3: What LAB 101 is. Short, specific, no jargon.\nTweet 4: The flat pricing angle — concrete wallet impact.\nTweet 5: The security scanner — the unique technical differentiator.\nTweet 6: Product Hunt link + invitation for feedback.\nTweet 7: Genuine ask for beta users, what you want to learn.\n\n3. REDDIT r/SideProject POST:\nTitle + full body. Authentic build story. Real screenshots or demo. Ask for feedback on pricing.\n\n4. REDDIT r/webdev POST:\nTechnical angle: spec-first pipeline, security scanner, TypeScript output quality.\n\n5. HACKER NEWS Show HN:\n\"Show HN: LAB 101 — AI app builder with no credit system\"\nTechnical, honest. Brief architecture notes. Known limitations. Direct link.\n\n6. FIRST WEEK PLAN:\nDay 1: Product Hunt + tweet thread.\nDay 2: r/SideProject, r/Entrepreneur, r/nocode.\nDay 3: r/webdev + Hacker News.\nDay 4: DM 5 developer newsletter authors (list which newsletters and why they fit).\nDay 5: Fix every bug reported in first 4 days — ship a patch.\nDay 6-7: Personal response to every person who signed up."}], "tips": ["Launch on Tuesday or Wednesday — Product Hunt traffic peaks mid-week", "Have a war room plan: who monitors what, what counts as a critical bug vs cosmetic"], "warn": ["NEVER point production Stripe webhooks to localhost or a dev URL", "Run supabase db push on PRODUCTION project BEFORE switching DNS — never migrate with live traffic on old schema"]}]</script>
+<div class="shell">
+<aside class="sb">
+  <div class="sb-top">
+    <div class="pill"><span class="dot"></span>Build Guide</div>
+    <div class="sb-name">LAB 101</div>
+    <div class="sb-meta">Full Platform Build Strategy</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-sec">Overview</div>
+    <div class="ni on" data-id="home" onclick="go('home')">
+      <span class="nd" style="background:var(--ac)"></span>
+      <span>Overview &amp; All Phases</span>
+      <span class="ni-n">&#8212;</span>
+    </div>
+    <div class="sb-sec">18 Build Phases</div>
+    <div id="navItems"></div>
+  </nav>
+  <div class="sb-ft">
+    <div class="sb-ft-t">LAB 101 &middot; Build Strategy 2026</div>
+    <div class="cl">Strategy by</div>
+    <a href="https://mbasamportfolio.site" target="_blank" rel="noopener" class="ca">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Muhammad Basam
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="opacity:.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+</aside>
+<main class="mn">
+  <div class="tb">
+    <div class="tb-t" id="tbT">Overview &amp; All Phases</div>
+    <div class="tb-b">LAB 101 / <span id="tbS">Home</span></div>
+    <button class="tgl" onclick="tgl()">
+      <svg id="tgI" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <span id="tgL">Light</span>
+    </button>
+  </div>
+  <div class="ct" id="ct"></div>
+</main>
+</div>
+<script>
+var PHASES = JSON.parse(document.getElementById("D").textContent);
+var CTAG = {green:"tg",blue:"tb2",purple:"tp",amber:"ta",red:"tr",teal:"tt",coral:"tc"};
+var light = false;
+function E(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function boot(){
+  var n=document.getElementById("navItems");
+  n.innerHTML=PHASES.map(function(p){
+    return "<div class=\"ni\" data-id=\""+p.id+"\" onclick=\"go('"+p.id+"')\"><span class=\"nd\" style=\"background:var(--"+p.color+")\" ></span><span style=\"flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">"+E(p.title)+"</span><span class=\"ni-n\">"+p.n+"</span></div>";
+  }).join("");
+  go("home");
+}
+function go(id){
+  document.querySelectorAll(".ni").forEach(function(el){el.classList.toggle("on",el.dataset.id===id)});
+  var p=id==="home"?null:PHASES.find(function(x){return x.id===id});
+  document.getElementById("tbT").textContent=p?"Phase "+p.n+" — "+p.title:"Overview & All Phases";
+  document.getElementById("tbS").textContent=p?"Phase "+p.n:"Home";
+  var c=document.getElementById("ct");
+  c.innerHTML=id==="home"?renderHome():renderPhase(p);
+  c.scrollTop=0;
+}
+function tgl(){
+  light=!light;
+  document.getElementById("R").classList.toggle("L",light);
+  var lbl=document.getElementById("tgL"),icon=document.getElementById("tgI");
+  if(light){lbl.textContent="Dark";icon.innerHTML="<path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/>";}
+  else{lbl.textContent="Light";icon.innerHTML="<circle cx=\"12\" cy=\"12\" r=\"5\"/><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"23\"/><line x1=\"4.22\" y1=\"4.22\" x2=\"5.64\" y2=\"5.64\"/><line x1=\"18.36\" y1=\"18.36\" x2=\"19.78\" y2=\"19.78\"/><line x1=\"1\" y1=\"12\" x2=\"3\" y2=\"12\"/><line x1=\"21\" y1=\"12\" x2=\"23\" y2=\"12\"/><line x1=\"4.22\" y1=\"19.78\" x2=\"5.64\" y2=\"18.36\"/><line x1=\"18.36\" y1=\"5.64\" x2=\"19.78\" y2=\"4.22\"/>";}
+}
+function copyCode(cId,bId){
+  var el=document.getElementById(cId),btn=document.getElementById(bId);
+  navigator.clipboard.writeText(el.textContent||"").then(function(){
+    btn.innerHTML="<svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"20 6 9 17 4 12\"/></svg> Copied!";
+    btn.classList.add("ok");
+    setTimeout(function(){btn.innerHTML="<svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1\"/></svg> Copy";btn.classList.remove("ok");},2000);
+  });
+}
+function renderHome(){
+  var tot=PHASES.length;
+  var np=PHASES.reduce(function(a,p){return a+p.prompts.length;},0);
+  var ns=PHASES.reduce(function(a,p){return a+p.steps.length;},0);
+  var nd=PHASES.reduce(function(a,p){return a+p.del.length;},0);
+  var pocs=PHASES.map(function(p){
+    return "<div class=\"poc\" onclick=\"go('"+p.id+"')\" ><div class=\"poc-top\"><span class=\"poc-n\">Phase "+p.n+"</span><span class=\"tag "+(CTAG[p.color]||"tgr")+"\" style=\"font-size:10px\">"+E(p.dur)+"</span></div><div class=\"poc-tt\">"+E(p.title)+"</div><div class=\"poc-s\">"+E(p.sub)+"</div></div>";
+  }).join("");
+  var stks=["Next.js 15","React 19","TypeScript strict","Tailwind CSS v4","shadcn/ui","Supabase","PostgreSQL","Row Level Security","Anthropic claude-sonnet-4-6","Stripe","Vercel API","GitHub Octokit","CodeMirror 6","Resend","Sentry","Upstash Redis","react-resizable-panels","recharts"].map(function(t){return "<span class=\"tag tgr\">"+t+"</span>";}).join("");
+  return "<div class=\"an\"><div class=\"hero\"><h1>Build <em>LAB 101</em><br>The Right Way.</h1><p>A complete, phase-by-phase engineering strategy for building a production-grade AI app builder from zero to launch. Every phase includes exact Claude Code prompts you paste and run.</p><div class=\"sr\"><div class=\"stat\"><div class=\"sv\" style=\"color:var(--ac)\">"+tot+"</div><div class=\"sl\">Build Phases</div></div><div class=\"xsep\"></div><div class=\"stat\"><div class=\"sv\" style=\"color:var(--bl)\">"+np+"</div><div class=\"sl\">Claude Code Prompts</div></div><div class=\"xsep\"></div><div class=\"stat\"><div class=\"sv\" style=\"color:var(--pu)\">"+ns+"</div><div class=\"sl\">Build Steps</div></div><div class=\"xsep\"></div><div class=\"stat\"><div class=\"sv\" style=\"color:var(--te)\">"+nd+"</div><div class=\"sl\">Deliverables</div></div></div></div><div style=\"font-family:Syne,sans-serif;font-size:14px;font-weight:700;color:var(--tx);margin-bottom:12px\">All "+tot+" Build Phases &mdash; Click to Jump In</div><div class=\"poc-g\">"+pocs+"</div><div class=\"dv\"></div><div class=\"h2\">Full Tech Stack</div><div style=\"display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px\">"+stks+"</div><div class=\"h2\">How to Use This Guide</div><ul class=\"bl\"><li>Follow phases in order &mdash; each depends on the previous being complete and tested</li><li>Read the overview, check prerequisites, paste prompts into Claude Code in terminal</li><li>Test and commit after each phase &mdash; never stack unverified work on broken code</li><li>Prompts are self-contained &mdash; Claude Code executes them without needing clarification</li></ul><div class=\"tip t\"><span>&#128161;</span><span>Open Claude Code in your project folder before each phase. Run <strong>claude</strong> in terminal. Have it ready to paste prompts immediately.</span></div></div>";
+}
+function renderPhase(p){
+  var idx=PHASES.findIndex(function(x){return x.id===p.id;});
+  var prev=idx>0?PHASES[idx-1]:null;
+  var next=idx<PHASES.length-1?PHASES[idx+1]:null;
+  var diffCls={low:"dl",medium:"dm",hard:"dh"}[p.diff]||"tgr";
+  var tc=CTAG[p.color]||"tgr";
+  var tech=p.tech.map(function(t){return "<span class=\"tag tgr\">"+E(t)+"</span>";}).join("");
+  var pre="<ul class=\"bl a\">"+p.pre.map(function(r){return "<li>"+E(r)+"</li>";}).join("")+"</ul>";
+  var del2="<div class=\"dg\" style=\"grid-template-columns:1fr;gap:5px;margin:0\">"+p.del.map(function(d){return "<div class=\"di\">"+E(d)+"</div>";}).join("")+"</div>";
+  var stepsH=p.steps.map(function(s){return "<div class=\"step\"><div class=\"sn\">"+s.n+"</div><div class=\"sb2\"><h4>"+E(s.t)+"</h4><p>"+E(s.d)+"</p></div></div>";}).join("");
+  var promptsH=p.prompts.map(function(pr,i){
+    var cId="c_"+p.id+"_"+i,bId="b_"+p.id+"_"+i;
+    return "<div class=\"pb\"><div class=\"ph2\"><div><div class=\"ph-t\">"+E(pr.t)+"</div><div class=\"ph-d\">"+E(pr.d)+"</div></div><button class=\"cp\" id=\""+bId+"\" onclick=\"copyCode('"+cId+"','"+bId+"')\" ><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1\"/></svg> Copy</button></div><div class=\"pc\" id=\""+cId+"\">"+E(pr.c)+"</div></div>";
+  }).join("");
+  var tipsH=(p.tips&&p.tips.length)?"<div class=\"h2\">Tips</div>"+p.tips.map(function(t){return "<div class=\"tip t\"><span>&#128161;</span><span>"+E(t)+"</span></div>";}).join(""):"";
+  var warnH=(p.warn&&p.warn.length)?"<div class=\"h2\">Warnings</div>"+p.warn.map(function(w){return "<div class=\"tip w\"><span>&#9888;&#65039;</span><span>"+E(w)+"</span></div>";}).join(""):"";
+  var prevB=prev?"<button class=\"nb\" onclick=\"go('"+prev.id+"')\" ><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" width=\"13\" height=\"13\"><polyline points=\"15 18 9 12 15 6\"/></svg>Phase "+prev.n+": "+E(prev.title)+"</button>":"<div></div>";
+  var nextB=next?"<button class=\"nb nx\" onclick=\"go('"+next.id+"')\" >Phase "+next.n+": "+E(next.title)+"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" width=\"13\" height=\"13\"><polyline points=\"9 18 15 12 9 6\"/></svg></button>":"<div></div>";
+  return "<div class=\"an\"><div class=\"ey\">Phase "+p.n+"</div><div class=\"h1\">"+E(p.title)+"</div><div class=\"lead\">"+E(p.sub)+"</div><div class=\"phdr\"><div><div style=\"font-family:Syne,sans-serif;font-size:17px;font-weight:700;color:var(--tx);margin-bottom:4px\">"+E(p.title)+"</div><div style=\"font-size:13px;color:var(--tx2);line-height:1.6\">"+E(p.sub)+"</div></div><div class=\"phdr-r\"><div><span class=\"tag "+tc+"\">Phase "+p.n+"</span><span class=\"tag "+diffCls+"\">"+p.diff+"</span></div><div style=\"font-size:12px;color:var(--tx2);font-family:Poppins\">&#9201; "+E(p.dur)+"</div></div></div><div class=\"h2\">Tech Stack This Phase</div><div style=\"display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px\">"+tech+"</div><div class=\"g2\"><div class=\"card\"><div class=\"ct2\">Prerequisites</div>"+pre+"</div><div class=\"card\"><div class=\"ct2\">What You Will Have When Done</div>"+del2+"</div></div><div class=\"h2\">Step-by-Step Instructions</div><div class=\"steps\">"+stepsH+"</div><div class=\"h2\">Claude Code Prompts</div><div class=\"tip t\" style=\"margin-bottom:14px\"><span>&#128161;</span><span>Copy each prompt and paste directly into <strong>Claude Code</strong> in your terminal. Run <code>claude</code> in your project folder. It will execute the instructions and create all the files.</span></div>"+promptsH+tipsH+warnH+"<div class=\"nb-row\">"+prevB+nextB+"</div></div>";
+}
+boot();
+</script>
+</body>
+</html>
